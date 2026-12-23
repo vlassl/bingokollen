@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="sv"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Bingokollen</title>
+<meta name="description" content="Fota bingolotten, följ dragningen och få larm vid bingo."><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Bingokollen"><meta name="theme-color" content="#b5122f"><meta name="robots" content="noindex"><link rel="apple-touch-icon" href="data:image/png;base64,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"><link rel="icon" href="data:image/png;base64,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">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,800&family=JetBrains+Mono:wght@400;600;800&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#1c0a10);--ink:light-dark(#2a0c15,#ffeef1);--mut:light-dark(#74525b,#cba3ad);--line:light-dark(#ecd5da,#4b2430);--card:light-dark(#fff3f4,#2b121a);--red:#b5122f;--yel:#ffd02e;--bad:light-dark(#c2410c,#ffa26b);
+--B:#1769c2;--I:#c8322b;--N:#6b3fa0;--G:#1c7f4b;--O:#b85a00}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 "JetBrains Mono",ui-monospace,monospace;overflow-x:clip}
+h1,h2,.big{font-family:Fraunces,Georgia,serif;line-height:1.08;margin:0}h2{font-size:23px;margin:26px 0 10px}p{margin:8px 0}
+main{max-width:760px;margin:auto;padding:0 14px 70px}
+button,.btn{font:600 15px/1.2 "JetBrains Mono",monospace;min-height:44px;padding:10px 14px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer;display:inline-flex;align-items:center;justify-content:center;text-align:center}
+.pri{background:var(--red);border-color:var(--red);color:#fff}
+:focus-visible{outline:3px solid var(--yel);outline-offset:2px}
+input{font:600 16px "JetBrains Mono",monospace;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:8px;min-height:44px;padding:4px 8px;width:100%}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}.mut{color:var(--mut);font-size:13px}[hidden]{display:none!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+<style>
+header{background:var(--red);color:#fff}header>div{max-width:760px;margin:auto;padding:14px 14px 12px}
+h1{font-size:clamp(22px,6.6vw,32px);font-weight:800;flex:1}header .row{flex-wrap:nowrap}header .row button{padding:10px 11px}
+header button{background:transparent;color:#fff;border-color:#ffffff80}header button[aria-pressed=true]{background:#fff;color:var(--red)}
+#games{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px;margin-top:12px}
+#games button{flex-direction:column;padding:6px 2px;font-size:20px;min-height:54px}#games small{font-size:13px;font-weight:400}
+</style>
+<header><div><div class="row"><h1>Bingokollen</h1><button id="vPlay" aria-pressed="true">Spela</button><button id="vLott" aria-pressed="false">Lotter</button></div>
+<div id="games" role="group" aria-label="Välj bingospel"></div></div></header>
+<main>
+<style>
+#now{display:flex;gap:14px;align-items:center;padding:14px 0 10px}
+.ball{width:78px;height:78px;border-radius:50%;flex:none;display:grid;place-content:center;text-align:center;color:#fff;font-weight:800;font-size:28px;line-height:1;background:var(--mut);box-shadow:inset 0 -7px 0 #0003}.ball small{font-size:15px}
+.cB{background:var(--B)}.cI{background:var(--I)}.cN{background:var(--N)}.cG{background:var(--G)}.cO{background:var(--O)}
+#now .big{font-size:23px;font-weight:600}
+.band{display:grid;grid-template-columns:30px minmax(0,1fr);gap:5px;margin-bottom:7px}
+.band>b{color:#fff;border-radius:8px;display:grid;place-items:center;font-size:19px}
+.band>div{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:4px}
+.band button{padding:0;min-height:42px;font-size:17px;border-radius:8px}
+.band button.on{color:#fff;border-color:transparent}.band button.want{box-shadow:0 0 0 3px var(--yel);border-color:#6b5200}
+.near{border-top:1px solid var(--line);padding:10px 0}.near .row{justify-content:space-between}
+.nums{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:5px;margin-top:6px}
+.nums span{border:1px solid var(--line);border-radius:8px;text-align:center;padding:6px 0;font-weight:600;font-size:17px}
+.nums .hit{background:var(--yel);color:#2a0c15;border-color:var(--yel)}
+.win{background:var(--red);color:#fff;margin:0 -14px;padding:12px 14px;border:0}
+details{border-top:1px solid var(--line)}summary{padding:12px 0;cursor:pointer;font-weight:600}
+</style>
+<section id="play">
+<div id="now" aria-live="polite"></div>
+<div id="board"></div>
+<p id="link" class="mut" role="status">Ansluter …</p>
+<div class="row"><button id="snd" class="pri">Slå på ljud och testa larmet</button><button id="undo" hidden>Ångra senaste</button></div>
+<p class="mut">Håll sidan öppen och ljudet på under sändningen. Larmet kommer inte om mobilen är låst.</p>
+<div id="host" class="ticket" hidden><b>Värdläge</b><p>Du styr dragningen för alla. Tryck på numren på tavlan, eller låt datorn lyssna på fliken med TV4 Play.</p>
+<div class="row"><button id="listen" aria-pressed="false">Lyssna på tv-fliken</button></div>
+<p id="heard" role="status"></p><pre id="raw" class="mut" style="white-space:pre-wrap;max-height:170px;overflow:auto;margin:0"></pre></div>
+<h2>Närmast bingo</h2><div id="near"></div>
+<h2>Hela lotterna</h2><div id="full"></div>
+<div class="row" id="clr" style="margin-top:22px" hidden><button id="clr1">Rensa det här spelet</button><button id="clrA">Rensa alla fem spel</button></div>
+</section>
+<style>
+.ticket{background:var(--card);border-radius:14px;padding:14px;margin:14px 0}
+.tabs{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:5px;margin:10px 0}.tabs button{padding:4px;background:var(--bg)}.tabs button[aria-pressed=true]{background:var(--red);color:#fff}
+.tabs .warn::after{content:"!";color:var(--bad);margin-left:3px}.tabs [aria-pressed=true].warn::after{color:var(--yel)}
+.er{display:grid;grid-template-columns:repeat(5,minmax(0,1fr)) minmax(0,1.5fr);gap:4px;margin-bottom:4px}.er input{text-align:center;padding:2px}.er input.p{font-size:16px;font-weight:400}
+.er b{text-align:center}.er input.bad{border:2px solid var(--bad);color:var(--bad)}
+.flag{color:var(--bad);font-weight:600}
+</style>
+<section id="lott" hidden>
+<h2>Mina lotter</h2>
+<p>Lägg in en lott och fota <b>ett bingospel i taget</b>. Hela rutnätet ska synas, rakt ovanifrån och i bra ljus. Fotona läses av i din mobil och skickas inte någonstans.</p>
+<div class="row"><button class="pri" id="man">Ny lott</button><button id="demo">Påhittad testlott</button></div>
+<p id="msg" role="status"></p>
+<div id="tix"></div>
+<p class="mut">Jämför alltid rutorna mot papperet. Markerade rutor är tomma, ligger i fel kolumn eller finns två gånger. En vinst avgörs alltid av lotten och Folkspels rättning. Bingokollen är ett privat hobbyprojekt utan koppling till Folkspel eller TV4.</p>
+</section>
+</main>
+<style>
+#alarm{position:fixed;inset:0;z-index:9;background:var(--red);color:#fff;display:grid;place-content:center;justify-items:center;text-align:center;padding:20px;overflow:auto;animation:fl .5s 6 alternate}
+#alarm .big{font-size:min(23vw,130px);font-weight:800;color:var(--yel)}#alarm .nums{width:min(88vw,420px);margin:16px 0}#alarm .nums span{font-size:25px;padding:12px 0}
+#alarm button{background:#fff;color:var(--red);min-width:200px;min-height:56px;font-size:18px}@keyframes fl{to{background:#4a0512}}
+</style>
+<div id="alarm" role="alertdialog" aria-label="Bingo" hidden></div>
+<script>
+{
+const $=i=>document.getElementById(i),L='BINGO',let_=n=>L[Math.floor((n-1)/15)],esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const NAMES=['Ettan','Tvåan','Trean','Fyran','Femman'],TIMES=['19.57','20.27','21.09','22.26','23.16'];
+const d0=new Date(),show=d0.getFullYear()===2026&&d0.getMonth()===11&&d0.getDate()===23;
+let S={items:{},g:1,view:'play',live:null},tabs={},known=new Set();
+const API='https://rzlkklgesnqckcfdjxgs.supabase.co/rest/v1/',KEY0='sb_publishable_dTaMN23SMojKNH_b5MUgxw_pnbvS-FG';
+let kod='';
+try{S=Object.assign(S,JSON.parse(localStorage.getItem('bingokollen2')||'{}'))}catch{}
+const local=()=>{try{localStorage.setItem('bingokollen2',JSON.stringify(S))}catch{}};
+const draw=g=>S.live?.d?.[g]||[];
+const tix=()=>Object.entries(S.items).filter(([,x])=>x.k==='t'&&!x.del).map(([id,x])=>({id,...x})).sort((a,b)=>a.c-b.c);
+function save(id,item){item.u=Date.now();S.items[id]=item;local()}
+
+// Gemensam dragning: alla läser, bara värden (länk med kod) skriver
+try{const m=location.hash.match(/^#k=([\w-]{10,})$/);if(m){localStorage.setItem('bingokod',m[1]);history.replaceState(null,'',location.pathname)}kod=localStorage.getItem('bingokod')||''}catch{}
+let queue=[],sending=false,lastOk=0,err='';
+function apply(v){if(!v||!v.d)return;const first=!S.live,b=S.live?near1():0,old=JSON.stringify([S.live?.d,S.live?.cur]),c=S.live?.cur;S.live=v;if(c!==v.cur){S.g=v.cur;ignore=new Set();for(const t of tix())tabs[t.id]=S.g}
+  if(old!==JSON.stringify([v.d,v.cur])){local();render();ring(first);if(!first&&$('alarm').hidden)near1()>b?(tone(880,0,.12,.2),tone(1175,.13,.18,.2)):tone(440,0,.05,.05)}status()}
+const near1=()=>rows(S.g).filter(x=>x.left.length===1).length;
+async function poll(){if(queue.length||sending)return;try{const r=await fetch(API+'bingo_live?id=eq.live&select=cur,d,rev,puls',{headers:{apikey:KEY0},cache:'no-store'});if(!r.ok)throw r.status;const v=(await r.json())[0];lastOk=Date.now();err='';if(!queue.length&&!sending&&v&&(!S.live||v.rev>=(S.live.rev||0)||v.rev===0))apply(v)}catch{err='x'}status()}
+async function flush(){if(sending||!queue.length)return;sending=true;const q=queue[0];try{const r=await fetch(API+'rpc/bingo_skriv',{method:'POST',headers:{apikey:KEY0,'content-type':'application/json'},body:JSON.stringify({p_kod:kod,p_op:q[0],p_spel:q[1]??null,p_nr:q[2]??null})});
+    if(r.status===401||r.status===403){queue=[];say('Värdkoden godkändes inte.')}else if(r.status===400)queue.shift();else if(!r.ok)throw r.status;else{const v=await r.json();queue.shift();lastOk=Date.now();err='';if(!queue.length){sending=false;apply(v)}}}catch{err='x'}sending=false;status();if(queue.length&&!err)flush()}
+const op=(...a)=>{queue.push(a);flush()};
+function status(){const p=S.live?.puls?Date.now()-new Date(S.live.puls):1e12,ok=Date.now()-lastOk<12000;$('link').innerHTML=ok?(p<60000?'<b>Lyssnaren är igång.</b> Numren kommer automatiskt.':'Uppkopplad. Väntar på dragningen.'):lastOk||err?'<span class="flag">Ingen kontakt med dragningen just nu. Försöker igen.</span>':'Ansluter …'}
+
+// Bingo
+function rows(g){const D=new Set(draw(g)),o=[];for(const t of tix())(t.games[g]||[]).forEach((r,i)=>{const n=r.n.filter(Boolean);if(n.length===5)o.push({t,i,r,left:n.filter(x=>!D.has(x)),key:t.id+'|'+g+'|'+r.n})});return o.sort((a,b)=>a.left.length-b.left.length)}
+function ring(silent){const nu=[];const all=new Set();for(let g=1;g<6;g++)for(const x of rows(g))if(!x.left.length){all.add(x.key);if(!known.has(x.key))nu.push({...x,g})}
+  known=all;if(nu.length&&!silent)alarm(nu)}
+const nums=(r,D)=>`<div class="nums">${r.n.map(n=>`<span class="${D.has(n)?'hit':''}">${n||'–'}</span>`).join('')}</div>`;
+let ac,loop;const audio=()=>{try{ac??=new(window.AudioContext||window.webkitAudioContext)();if(ac.state!=='running')ac.resume()}catch{}};
+addEventListener('pointerdown',audio,true);addEventListener('keydown',audio,true);
+function tone(f,t,l,v=.35){if(!ac)return;const o=ac.createOscillator(),g=ac.createGain(),s=ac.currentTime+t;o.type='square';o.frequency.value=f;g.gain.setValueAtTime(v,s);g.gain.exponentialRampToValueAtTime(.001,s+l);o.connect(g).connect(ac.destination);o.start(s);o.stop(s+l)}
+const fan=()=>{[523,659,784,1047,784,1047].forEach((f,i)=>tone(f,i*.14,i>4?.6:.2));try{navigator.vibrate?.([300,100,300])}catch{}};
+function alarm(list,test){const a=$('alarm');clearInterval(loop);
+  a.innerHTML=`<div class="big">BINGO!</div>`+(test?'<p>Så här låter och ser det ut.</p>':list.map(x=>`<div><b>${esc(x.t.name)}</b> · ${NAMES[x.g-1]}, rad ${x.i+1}${nums(x.r,new Set(x.r.n))}${x.r.p?`<p>Vinst på raden: ${esc(x.r.p)}</p>`:''}</div>`).join('')+'<p>Kontrollera mot papperslotten.</p>')+'<button id="ok">Stäng larmet</button>';
+  a.hidden=false;$('ok').onclick=()=>{a.hidden=true;clearInterval(loop)};$('ok').focus();fan();let k=0;if(!test)loop=setInterval(()=>{if(++k>9)clearInterval(loop);else fan()},2200)}
+let ignore=new Set();
+function mark(n,voice){if(!kod||!S.live)return false;const g=S.live.cur,D=draw(g),i=D.indexOf(n);
+  if(i>=0){if(voice)return false;ignore.add(n)}else{if(voice&&ignore.has(n))return false;if(!voice)ignore.delete(n)}
+  const b=near1();S.live={...S.live,d:{...S.live.d,[g]:i>=0?D.filter(x=>x!==n):[...D,n]}};local();render();ring();if(i<0&&$('alarm').hidden)near1()>b?(tone(880,0,.12,.2),tone(1175,.13,.18,.2)):tone(440,0,.05,.05);
+  op(i>=0?'del':'add',g,n);return true}
+
+// Spelvyn
+function renderPlay(){const g=S.g,D=draw(g),set=new Set(D),R=rows(g),last=D[D.length-1],one=R.filter(x=>x.left.length===1),want=new Set(one.map(x=>x.left[0])),win=R.filter(x=>!x.left.length);
+  $('games').innerHTML=NAMES.map((n,i)=>`<button data-g="${i+1}" aria-pressed="${g===i+1}" aria-label="${n}s bingo">${i+1}<small>${show?TIMES[i]:n}</small></button>`).join('');
+  $('now').innerHTML=(last?`<div class="ball c${let_(last)}"><small>${let_(last)}</small>${last}</div>`:'<div class="ball">–</div>')+`<div><div class="big">${win.length?win.length+(win.length>1?' bingorader!':' bingorad!'):want.size?'Väntar på '+[...want].sort((a,b)=>a-b).slice(0,6).map(n=>let_(n)+n).join(', '):NAMES[g-1]+'s bingo'}</div><div class="mut">${D.length} dragna${D.length>1?' · före det '+D.slice(-5,-1).reverse().join(', '):D.length?'':(kod?' · tryck på numret när det ropas ut':' · numren kommer automatiskt')}</div></div>`;
+  $('board').inert=!kod;$('board').innerHTML=[...L].map((c,k)=>`<div class="band"><b class="c${c}">${c}</b><div>${Array.from({length:15},(_,i)=>{const n=k*15+i+1;return`<button data-n="${n}" aria-pressed="${set.has(n)}" class="${set.has(n)?'on c'+c:want.has(n)?'want':''}">${n}</button>`}).join('')}</div></div>`).join('');
+  $('near').innerHTML=!R.length?`<p>Ingen lott har nummer för ${NAMES[g-1]}s bingo än.</p><button class="pri" id="go">Lägg in en lott</button>`:[...win,...R.filter(x=>x.left.length).slice(0,5)].map(x=>`<div class="near ${x.left.length?'':'win'}"><div class="row"><b>${esc(x.t.name)}, rad ${x.i+1}</b><span>${x.left.length?x.left.length+' kvar':'BINGO'}${x.r.p?' · '+esc(x.r.p):''}</span></div>${nums(x.r,set)}</div>`).join('');
+  if($('go'))$('go').onclick=()=>view('lott');
+  const open=new Set([...document.querySelectorAll('#full details[open]')].map(e=>e.dataset.t));
+  $('full').innerHTML=tix().map(t=>`<details data-t="${t.id}" ${open.has(t.id)?'open':''}><summary>${esc(t.name)}</summary>${(t.games[g]||[]).map(r=>nums(r,set)).join('')||'<p class="mut">Inget inlagt för det här spelet.</p>'}</details>`).join('')||'<p class="mut">Inga lotter inlagda.</p>'}
+$('games').onclick=e=>{const b=e.target.closest('[data-g]');if(b)setG(+b.dataset.g)};
+function setG(g){S.g=g;for(const t of tix())tabs[t.id]=g;if(kod&&S.live&&S.live.cur!==g){ignore=new Set();S.live={...S.live,cur:g};op('cur',g)}local();render()}
+$('board').onclick=e=>{const b=e.target.closest('[data-n]');if(b){const n=+b.dataset.n;mark(n);document.querySelector(`[data-n="${n}"]`)?.focus({preventScroll:true})}};
+$('undo').onclick=()=>{const D=draw(S.g);if(D.length)mark(D[D.length-1])};
+$('snd').onclick=()=>{audio();alarm([],true)};
+function twice(b,fn){const t=b.textContent;let k;b.onclick=()=>{if(b.dataset.a){clearTimeout(k);delete b.dataset.a;b.textContent=t;fn()}else{b.dataset.a=1;b.textContent='Tryck igen för att rensa';k=setTimeout(()=>{delete b.dataset.a;b.textContent=t},3500)}}}
+const wipe=g=>{if(draw(g).length){S.live={...S.live,d:{...S.live.d,[g]:[]}};op('clear',g)}};
+twice($('clr1'),()=>{wipe(S.g);ignore=new Set();render();ring(true)});twice($('clrA'),()=>{for(let g=1;g<6;g++)wipe(g);ignore=new Set();render();ring(true)});
+
+// Röst: kräver bokstavsnamn + nummer i rätt kolumn, så att vanligt prat inte ger utslag
+const U={en:1,ett:1,'två':2,tre:3,fyra:4,fem:5,sex:6,sju:7,'åtta':8,nio:9},T={tio:10,elva:11,tolv:12,tretton:13,fjorton:14,femton:15,sexton:16,sjutton:17,arton:18,nitton:19},Z={tjugo:20,tjugi:20,trettio:30,tretti:30,fyrtio:40,'förtio':40,femtio:50,femti:50,sextio:60,sexti:60,sjuttio:70,sjutti:70};
+const W={...U,...T,...Z};for(const z in Z)for(const u in U)W[z+u]=Z[z]+U[u];
+const KEY={bertil:'B',bertel:'B',bertill:'B',b:'B',ivar:'I',ivar:'I',iver:'I',niklas:'N',nicklas:'N',niclas:'N',n:'N',gustav:'G',gustaf:'G',g:'G',olof:'O',olov:'O',olle:'O',o:'O'};
+function parse(s){const w=s.toLowerCase().replace(/\bi var\b/g,'ivar').replace(/\b(bertil|ivar|niklas|gustav|gustaf|olof|olov|[bingo])(\d{1,2})\b/g,'$1 $2').split(/[^a-zåäöé0-9]+/).filter(Boolean),o=[];
+  w.forEach((x,i)=>{const c=KEY[x];if(!c)return;let j=i+1;if(w[j]==='nummer')j++;let n=/^\d{1,2}$/.test(w[j])?+w[j]:W[w[j]];if(n>=20&&n%10===0&&U[w[j+1]]&&!/\d/.test(w[j]))n+=U[w[j+1]];else if(/^[2-7]0$/.test(w[j])&&/^[1-9]$/.test(w[j+1]))n+=+w[j+1];if(n>=1&&n<=75&&let_(n)===c)o.push(n)});return o}
+let rec,on=false,autoG=0,stream,live='',liveT=0,done='';
+// Under lyssning på uppesittarkvällen: byt spel åtta minuter före utsatt tid. Ett manuellt val gäller till nästa byte.
+function auto(){if(!on||!show)return;const d=new Date(),m=d.getHours()*60+d.getMinutes();let g=0;TIMES.forEach((t,i)=>{const[h,q]=t.split('.').map(Number);if(m>=h*60+q-8)g=i+1});if(g&&g!==autoG){autoG=g;if(g!==S.g)setG(g)}}
+const SR=window.SpeechRecognition||window.webkitSpeechRecognition,say=t=>$('heard').textContent=t,log=t=>{const p=$('raw');p.textContent=(new Date().toLocaleTimeString('sv')+'  '+t+'\n'+p.textContent).slice(0,6000)};
+function setOn(v){on=v;$('listen').setAttribute('aria-pressed',v);$('listen').textContent=v?'Sluta lyssna':'Lyssna på tv-fliken';$('listen').classList.toggle('pri',v)}
+function eat(t){const got=parse(t).filter(n=>mark(n,true));if(got.length)say('Hörde '+got.map(n=>let_(n)+' '+n).join(', ')+'. Fel? Tryck på numret på tavlan så tas det bort.')}
+function start(){const tr=stream.getAudioTracks()[0];rec=new SR();rec.lang='sv-SE';rec.continuous=true;rec.interimResults=true;
+  rec.onresult=e=>{let t='';for(let i=e.resultIndex;i<e.results.length;i++){const x=e.results[i][0].transcript;if(e.results[i].isFinal){log(x);eat(x)}else t+=x+' '}if(t!==live){live=t;liveT=Date.now()}};
+  rec.onerror=e=>{if(e.error!=='no-speech'&&e.error!=='aborted')log('[fel: '+e.error+']')};
+  rec.onend=()=>{if(live){eat(live);live=''}if(on)setTimeout(()=>{if(on)try{start()}catch(e){log('[omstart: '+e.message+']')}},150)};rec.start(tr)}
+function stopL(m){setOn(false);try{rec?.abort()}catch{}stream?.getTracks().forEach(t=>t.stop());stream=null;say(m||'')}
+$('listen').onclick=async()=>{if(on)return stopL();if(!SR||!navigator.mediaDevices?.getDisplayMedia)return say('Det här kräver Chrome på en dator.');
+  try{stream=await navigator.mediaDevices.getDisplayMedia({video:true,audio:{echoCancellation:false,noiseSuppression:false,autoGainControl:false}})}catch{return say('Ingen flik valdes.')}
+  if(!stream.getAudioTracks().length)return stopL('Inget ljud följde med. Välj en flik (inte fönster) och slå på ”Dela även flikens ljud”.');
+  stream.getTracks().forEach(t=>t.onended=()=>on&&stopL('Delningen avslutades. Starta lyssningen igen.'));
+  try{setOn(true);autoG=0;auto();start();op('puls');say('Lyssnar på tv-fliken.')}catch(e){stopL('Lyssningen kunde inte starta: '+e.message)}};
+
+// Lottvyn
+function issues(rs){const c={},bad=new Set();rs.forEach((r,i)=>r.n.forEach((n,k)=>{if(!n){bad.add(i+'-'+k);return}if(let_(n)!==L[k]||n>75)bad.add(i+'-'+k);(c[n]??=[]).push(i+'-'+k)}));for(const n in c)if(c[n].length>1)c[n].forEach(x=>bad.add(x));
+  return{bad,miss:rs.length===15?Array.from({length:75},(_,i)=>i+1).filter(n=>!c[n]):[]}}
+const flag=rs=>{if(!rs.length)return'Inget inlagt för det här spelet.';const q=issues(rs);return q.bad.size?`<span class="flag">${q.bad.size} rutor att kontrollera.</span>${q.miss.length&&q.miss.length<16?' Nummer som saknas: '+q.miss.join(', '):''}`:`${rs.length} rader, inga konstigheter hittade.`};
+function renderLott(){if($('tix').contains(document.activeElement)&&document.activeElement.tagName==='INPUT')return;
+  $('tix').innerHTML=tix().map(t=>{const g=tabs[t.id]??=(S.g),rs=t.games[g]||[];return`<div class="ticket" data-t="${t.id}"><input id="nm-${t.id}" class="nm" aria-label="Lottens namn" value="${esc(t.name)}">
+  <div class="tabs">${NAMES.map((n,i)=>{const r=t.games[i+1]||[];return`<button data-tab="${i+1}" aria-pressed="${g===i+1}" aria-label="${n}" class="${r.length&&issues(r).bad.size?'warn':''}">${i+1}${r.length?'':' –'}</button>`}).join('')}</div>
+  <p class="fl">${flag(rs)}</p>${rs.length?`<div class="er">${[...L].map(c=>`<b>${c}</b>`).join('')}<b>Vinst</b></div>`:''}${grid(t.id,rs)}
+  <div class="row" style="margin-top:10px"><label class="btn pri">${rs.length?"Fota om":"Fota"} ${NAMES[g-1].toLowerCase()}s bingo<input type="file" accept="image/*" multiple hidden class="more" aria-label="Fota ${NAMES[g-1].toLowerCase()}s bingo"></label><button data-act="row">${rs.length?'Ny rad':'15 tomma rader'}</button>${rs.length?'<button data-act="pop">Ta bort sista raden</button>':''}<button data-act="del">Ta bort lotten</button></div></div>`}).join('')}
+const grid=(id,rs)=>{const b=issues(rs).bad;return rs.map((r,i)=>`<div class="er">${r.n.map((n,k)=>`<input id="c-${id}-${i}-${k}" data-c="${i}-${k}" inputmode="numeric" maxlength="2" aria-label="Rad ${i+1} ${L[k]}" class="${b.has(i+'-'+k)?'bad':''}" value="${n||''}">`).join('')}<input class="p" id="p-${id}-${i}" data-p="${i}" aria-label="Vinst rad ${i+1}" value="${esc(r.p)}"></div>`).join('')};
+const cur=e=>{const b=e.target.closest('.ticket'),id=b.dataset.t,t=structuredClone(S.items[id]),g=tabs[id];return{b,id,t,g,rs:t.games[g]||[]}};
+$('tix').oninput=e=>{const x=e.target;if(x.type==='file')return;const{b,id,t,g,rs}=cur(e);
+  if(x.classList.contains('nm'))t.name=x.value||'Lott';else if(x.dataset.p)rs[x.dataset.p].p=x.value;else{const[i,k]=x.dataset.c.split('-');rs[i].n[k]=parseInt(x.value)||0;if(x.value.length===2)[...b.querySelectorAll('[data-c]')][i*5+ +k+1]?.focus()}
+  save(id,t);const q=issues(rs).bad;b.querySelectorAll('[data-c]').forEach(c=>c.classList.toggle('bad',q.has(c.dataset.c)));b.querySelector('.fl').innerHTML=flag(rs);b.querySelector(`[data-tab="${g}"]`).classList.toggle('warn',rs.length>0&&q.size>0)};
+$('tix').onclick=e=>{const x=e.target.closest('button');if(!x)return;const{id,t,g,rs}=cur(e);
+  if(x.dataset.tab){tabs[id]=+x.dataset.tab;return renderLott()}
+  const blank=()=>({n:[0,0,0,0,0],p:''}),a=x.dataset.act;
+  if(a==='row')t.games[g]=rs.length?[...rs,blank()]:Array.from({length:15},blank);if(a==='pop')t.games[g]=rs.slice(0,-1);
+  if(a==='del'){if(!x.dataset.a){x.dataset.a=1;x.textContent='Tryck igen: ta bort';setTimeout(()=>{if(x.isConnected){delete x.dataset.a;x.textContent='Ta bort lotten'}},3500);return}t.del=1;t.games={}}
+  save(id,t);renderLott();ring(true)};
+$('tix').onchange=e=>{if(e.target.classList.contains('more')){const f=[...e.target.files],id=e.target.closest('.ticket').dataset.t;e.target.value='';scan(f,id,tabs[id])}};
+const newT=(name,games={})=>{const id='t'+Date.now().toString(36)+Math.random().toString(36).slice(2,5);tabs[id]=S.g;save(id,{k:'t',name,games,c:Date.now()});return id};
+const nextName=()=>'Lott '+(tix().length+1);
+$('man').onclick=()=>{const id=newT(nextName());tabs[id]=1;renderLott();document.querySelector(`[data-t="${id}"].ticket`)?.scrollIntoView({block:'center'})};
+$('demo').onclick=()=>{const G={};for(let g=1;g<6;g++){const c=[0,1,2,3,4].map(k=>Array.from({length:15},(_,i)=>k*15+i+1).sort(()=>Math.random()-.5));G[g]=c[0].map((_,i)=>({n:c.map(q=>q[i]),p:''}))}newT('Testlott (påhittad)',G);renderLott();$('msg').textContent='Testlotten ligger nedan. Gå till Spela och tryck in nummer. Ta bort den före sändningen.'};
+// Fotoavläsning i mobilen: Tesseract hittar siffrorna, rutnätet och nummerreglerna (varje nummer 1–75 en gång) fångar felen
+let tw;
+async function engine(){if(!window.Tesseract)await new Promise((ok,no)=>{const e=document.createElement('script');e.src='https://cdn.jsdelivr.net/npm/tesseract.js@7.0.0/dist/tesseract.min.js';e.onload=ok;e.onerror=no;document.head.append(e)});return tw??=await Tesseract.createWorker('eng',1)}
+const med=a=>{const b=[...a].sort((x,y)=>x-y);return b.length?b[b.length>>1]:0};
+async function scanCanvas(cv){const w=await engine();await w.setParameters({tessedit_char_whitelist:'0123456789',tessedit_pageseg_mode:'11',user_defined_dpi:'200'});
+  const {data}=await w.recognize(cv,{},{blocks:true,text:false});let T=[];
+  for(const b of data.blocks||[])for(const p of b.paragraphs)for(const l of p.lines)for(const q of l.words){const t=q.text.trim(),v=+t;if(/^\d{1,2}$/.test(t)&&v>=1&&v<=75){const o=q.bbox;T.push({v,c:Math.floor((v-1)/15),x:(o.x0+o.x1)/2,y:(o.y0+o.y1)/2,h:o.y1-o.y0,k:q.confidence})}}
+  if(T.length<12)return null;const H0=med(T.map(t=>t.h));T=T.filter(t=>t.h>H0*.6&&t.h<H0*1.6);
+  // lutning ur grannpar på samma rad
+  const sl=[];for(const a of T)for(const b of T)if(b.c===a.c+1){const dx=b.x-a.x,dy=b.y-a.y;if(dx>H0&&Math.abs(dy)<dx*.3&&Math.abs(dy)<H0*1.2)sl.push(dy/dx)}
+  const s=med(sl),rot=t=>{t.X=t.x+s*t.y;t.Y=t.y-s*t.x};T.forEach(rot);
+  // kolumnernas lägen: rak linje genom medianerna, sneda foton tillåts en lutning i höjdled
+  const pts=[];for(const a of T)for(const b of T)if(b.c>a.c&&Math.abs(b.Y-a.Y)<H0*.6)pts.push((b.X-a.X)/(b.c-a.c));const B=med(pts.filter(x=>x>H0*.8));if(!B)return null;
+  const Y0=med(T.map(t=>t.Y));const base=T.map(t=>({Y:t.Y-Y0,o:t.X-B*t.c}));let A=med(base.map(q=>q.o)),K=0;
+  for(let i=0;i<4;i++){const g=base.filter(q=>Math.abs(q.o-A-K*q.Y)<B*.45),n=g.length,my=g.reduce((z,q)=>z+q.Y,0)/n,mo=g.reduce((z,q)=>z+q.o,0)/n,d=g.reduce((z,q)=>z+(q.Y-my)**2,0);K=d?g.reduce((z,q)=>z+(q.Y-my)*(q.o-mo),0)/d:0;A=mo-K*my}
+  const cx=(c,Y)=>A+K*(Y-Y0)+B*c;T=T.filter(t=>Math.abs(t.X-cx(t.c,t.Y))<B*.35).sort((a,b)=>a.Y-b.Y);
+  let R=[];for(const t of T){const r=R[R.length-1];if(r&&t.Y-med(r.map(q=>q.Y))<H0*.65)r.push(t);else R.push([t])}
+  R=R.filter(r=>r.length>1);if(R.length<2)return null;let ys=R.map(r=>med(r.map(q=>q.Y)));const gap=med(ys.slice(1).map((y,i)=>y-ys[i]));
+  for(let i=ys.length-1;i>0&&ys.length<15;i--){const n=Math.round((ys[i]-ys[i-1])/gap);if(n===2&&(ys[i]-ys[i-1])/gap>1.8){ys.splice(i,0,(ys[i]+ys[i-1])/2);R.splice(i,0,[])}}
+  if(R.length>15){R=R.slice(0,15);ys=ys.slice(0,15)}
+  const G=R.map(r=>{const o=[0,0,0,0,0],k=[0,0,0,0,0];for(const t of r)if(t.k>=k[t.c]){o[t.c]=t.v;k[t.c]=t.k}return{o,k}});
+  const dedupe=()=>{const m={};G.forEach((r,i)=>r.o.forEach((v,c)=>{if(!v)return;const p=m[v];if(p===undefined)m[v]=i;else{const lo=G[p].k[c]<r.k[c]?p:i;G[lo].o[c]=0;m[v]=lo===p?i:p}}))};
+  const infer=()=>{if(G.length!==15)return;for(let c=0;c<5;c++){const em=G.map((r,i)=>r.o[c]?-1:i).filter(i=>i>=0),have=new Set(G.map(r=>r.o[c]));if(em.length===1)for(let v=c*15+1;v<=c*15+15;v++)if(!have.has(v)){G[em[0]].o[c]=v;G[em[0]].k[c]=50}}};
+  dedupe();
+  // andra försöket: läs varje tom ruta för sig, uppförstorad
+  await w.setParameters({tessedit_pageseg_mode:'8'});let tries=0;
+  for(let i=0;i<G.length;i++)for(let c=0;c<5;c++)if(!G[i].o[c]&&tries++<30){const X=cx(c,ys[i]),Y=ys[i],n=1+s*s,x=(X-s*Y)/n,y=(Y+s*X)/n,W=Math.min(B*.84,H0*3),h=Math.min(gap*.92,H0*1.9),z=90/h,q=document.createElement('canvas');q.width=W*z+40;q.height=130;const k=q.getContext('2d');k.fillStyle='#fff';k.fillRect(0,0,q.width,130);k.drawImage(cv,x-W/2,y-h/2,W,h,20,20,W*z,90);
+    const t=(await w.recognize(q)).data.text.trim(),v=+t;if(/^\d{1,2}$/.test(t)&&v>=1&&Math.floor((v-1)/15)===c&&!G.some(r=>r.o[c]===v)){G[i].o[c]=v;G[i].k[c]=40}}
+  infer();return G.map(r=>({n:r.o,p:''}))}
+async function toCanvas(f){const u=URL.createObjectURL(f);try{const im=new Image();im.src=u;await im.decode();const s=Math.min(2.5,2200/Math.max(im.naturalWidth,im.naturalHeight)),c=document.createElement('canvas');c.width=im.naturalWidth*s;c.height=im.naturalHeight*s;c.getContext('2d',{willReadFrequently:true}).drawImage(im,0,0,c.width,c.height);return c}finally{URL.revokeObjectURL(u)}}
+// Rensar bilden: lokal tröskling, sammanhängande former, bara former i sifferhöjd ritas ut, upprätade
+function shapes(cv){const W=cv.width,H=cv.height,px=cv.getContext('2d').getImageData(0,0,W,H).data,N=W*H,g=new Uint8Array(N);for(let i=0;i<N;i++)g[i]=(px[i*4]*77+px[i*4+1]*150+px[i*4+2]*29)>>8;
+  const I=new Float64Array((W+1)*(H+1));for(let y=0;y<H;y++){let r=0;for(let x=0;x<W;x++){r+=g[y*W+x];I[(y+1)*(W+1)+x+1]=I[y*(W+1)+x+1]+r}}
+  const R=Math.round(Math.max(W,H)/50),b=new Uint8Array(N);for(let y=0;y<H;y++){const y0=Math.max(0,y-R),y1=Math.min(H,y+R+1);for(let x=0;x<W;x++){const x0=Math.max(0,x-R),x1=Math.min(W,x+R+1),m=(I[y1*(W+1)+x1]-I[y0*(W+1)+x1]-I[y1*(W+1)+x0]+I[y0*(W+1)+x0])/((x1-x0)*(y1-y0));b[y*W+x]=g[y*W+x]<m*.80?1:0}}
+  const lab=new Int32Array(N),st=new Int32Array(N),C=[];for(let i=0;i<N;i++)if(b[i]&&!lab[i]){let sp=0,n=0,x0=W,x1=0,y0=H,y1=0;const id=C.length+1;st[sp++]=i;lab[i]=id;while(sp){const p=st[--sp],x=p%W,y=(p-x)/W;n++;if(x<x0)x0=x;if(x>x1)x1=x;if(y<y0)y0=y;if(y>y1)y1=y;
+    for(let dy=-1;dy<2;dy++)for(let dx=-1;dx<2;dx++){const X=x+dx,Y=y+dy;if(X>=0&&X<W&&Y>=0&&Y<H){const q=Y*W+X;if(b[q]&&!lab[q]){lab[q]=id;st[sp++]=q}}}}C.push({id,n,x0,x1,y0,y1,w:x1-x0+1,h:y1-y0+1})}
+  return{W,H,lab,C,g}}
+function heights(C,H){const d=C.filter(c=>c.h>H/140&&c.h<H/8&&c.w<c.h*1.1&&c.w>c.h*.12&&c.n>c.w*c.h*.12&&c.n<c.w*c.h*.92),pk=[];let left=d.map(c=>c.h);
+  for(let k=0;k<3;k++){let best=0,bh=0;for(const h of new Set(left)){const n=left.filter(q=>q>h*.88&&q<h*1.14).length;if(n>best){best=n;bh=h}}if(best<40)break;pk.push([med(left.filter(q=>q>bh*.88&&q<bh*1.14)),d]);left=left.filter(q=>q<bh*.8||q>bh*1.25)}return pk}
+function clean(S,h,d){const D=d.filter(c=>c.h>h*.72&&c.h<h*1.32),pt=D.map(c=>[(c.x0+c.x1)/2,(c.y0+c.y1)/2]);let ba=0,bs=0;
+  for(let a=-15;a<=15;a+=.5){const s=Math.sin(a*Math.PI/180),c=Math.cos(a*Math.PI/180),m={};for(const[x,y]of pt){const k=Math.round((y*c-x*s)/(h*.35));m[k]=(m[k]||0)+1}let z=0;for(const k in m)z+=m[k]**2;if(z>bs){bs=z;ba=a}}
+  const keep=new Uint8Array(S.C.length+1);D.forEach(c=>keep[c.id]=1);const z=Math.min(2,42/h),c1=document.createElement('canvas');c1.width=S.W;c1.height=S.H;const k1=c1.getContext('2d'),im=k1.createImageData(S.W,S.H),o=im.data;
+  for(let i=0;i<S.lab.length;i++){const v=keep[S.lab[i]]?0:255;o[i*4]=o[i*4+1]=o[i*4+2]=v;o[i*4+3]=255}k1.putImageData(im,0,0);
+  const r=ba*Math.PI/180,cs=Math.abs(Math.cos(r)),sn=Math.abs(Math.sin(r)),w=(S.W*cs+S.H*sn)*z,H=(S.W*sn+S.H*cs)*z,c2=document.createElement('canvas');c2.width=w;c2.height=H;const k=c2.getContext('2d');k.fillStyle='#fff';k.fillRect(0,0,w,H);k.translate(w/2,H/2);k.rotate(-r);k.scale(z,z);k.imageSmoothingQuality='high';k.drawImage(c1,-S.W/2,-S.H/2);return c2}
+async function scanPhoto(cv){const S=shapes(cv);let best=null,bn=0;for(const[h,d]of heights(S.C,S.H)){const r=await scanCanvas(clean(S,h,d));if(!r)continue;const n=r.reduce((z,q)=>z+q.n.filter(Boolean).length,0);if(n>bn){bn=n;best=r}if(n>=65)break}return bn>=15?best:null}
+let scanning=false;
+async function scan(files,id,g){if(scanning||!files.length)return;scanning=true;const m=t=>$('msg').textContent=t;let ok=0,bad=0;
+  try{for(const f of files){if(g>5)break;m(`Läser ${NAMES[g-1].toLowerCase()}s bingo … Första gången tar det lite längre.`);let rs=null;try{rs=await scanPhoto(await toCanvas(f))}catch(e){console.warn(e);if(!tw)throw e}
+      if(rs){const t=structuredClone(S.items[id]);if(t.del)return;t.games[g]=rs;save(id,t);tabs[id]=g;ok++}else bad++;document.activeElement?.blur?.();renderLott();ring(true);g++}
+    m(ok?`Klart: ${ok} spel inläst${ok>1?'a':''}. Jämför med papperet.${bad?` ${bad} foto gick inte att läsa.`:''}`:'Hittade inget rutnät i fotot. Fota närmare, rakare och bara ett spel, eller välj 15 tomma rader och fyll i.')}
+  catch{m('Avläsningen kunde inte starta. Kontrollera nätet och försök igen, eller fyll i för hand.')}finally{scanning=false}}
+
+function view(v){S.view=v;local();$('play').hidden=v!=='play';$('lott').hidden=v!=='lott';$('vPlay').setAttribute('aria-pressed',v==='play');$('vLott').setAttribute('aria-pressed',v==='lott');render();scrollTo(0,0)}
+$('vPlay').onclick=()=>view('play');$('vLott').onclick=()=>view('lott');
+function render(){renderPlay();renderLott()}
+const awake=async()=>{try{await navigator.wakeLock?.request('screen')}catch{}};addEventListener('pointerdown',awake);document.addEventListener('visibilitychange',()=>{if(!document.hidden)awake()});
+view(S.view);ring(true);
+let n=0;const tick=()=>{n++;if(on&&live&&Date.now()-liveT>1500){eat(live);live=''}if(on&&n%20===0)op('puls');if(on&&n%10===0)auto();if(queue.length&&n%4===0){err='';flush()}if((!document.hidden||kod)&&n%4===0)poll()};
+try{new Worker(URL.createObjectURL(new Blob(['setInterval(()=>postMessage(0),500)']))).onmessage=tick}catch{setInterval(tick,500)}
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)poll()});if(kod)for(const i of['host','undo','clr'])$(i).hidden=false;poll();
+window.__t={parse,eat,scanPhoto,toCanvas,shapes,heights,clean,get live(){return S.live}};
+}
+</script></body></html>
