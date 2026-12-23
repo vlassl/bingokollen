@@ -72,7 +72,7 @@ details{border-top:1px solid var(--line)}summary{padding:12px 0;cursor:pointer;f
 </style>
 <section id="lott" hidden>
 <div class="kort"><h2>Mina lotter</h2>
-<p>Lägg in en lott och fota <b>ett bingospel i taget</b>.</p>
+<p>Två foton räcker per lott: <b>1–3</b> på det ena och <b>4–5</b> på det andra.</p>
 <div class="row"><button class="pri" id="man">Ny lott</button></div>
 </div><p id="msg" role="status"></p>
 <div id="tix"></div>
@@ -93,7 +93,8 @@ details{border-top:1px solid var(--line)}summary{padding:12px 0;cursor:pointer;f
 <p>Fota din bingolott. Numren som dras i sändningen prickas av automatiskt, och mobilen larmar när du får bingo.</p>
 <h3>Före sändningen</h3><ol>
 <li>Tryck på <b>Lotter</b> och sedan <b>Ny lott</b>.</li>
-<li>Fota <b>ett bingospel i taget</b>, spel 1 till 5. Hela rutnätet ska synas, rakt ovanifrån och i bra ljus.</li>
+<li>Tryck på <b>Öppna kameran</b> och fota spel 1–3. Tryck en gång till och fota spel 4–5. Appen läser själv vilka spel det är.</li>
+<li>Lägg lotten platt, fota rakt ovanifrån i bra ljus och låt lotten fylla bilden.</li>
 <li>Jämför med papperet. Tryck på en ruta för att rätta den.</li>
 <li>Fler lotter? Tryck på <b>Ny lott</b> igen. Du kan ha så många du vill.</li></ol>
 <h3>Ställ in mobilen</h3><ol>
@@ -256,11 +257,11 @@ const flag=rs=>{if(!rs.length)return'Inget inlagt för det här spelet.';const q
 function renderLott(){if($('tix').contains(document.activeElement)&&document.activeElement.tagName==='INPUT')return;
   const T0=tix();if(oppen===undefined)oppen=T0.length===1?T0[0].id:null;$('tix').innerHTML=T0.map(t=>{const g=tabs[t.id]??=(S.g),rs=t.games[g]||[],inl=[1,2,3,4,5].filter(q=>t.games[q]?.length),kol=inl.reduce((z,q)=>z+issues(t.games[q]).bad.size,0),ups=t.id===oppen;
   const top=`<button class="fold" data-act="fold" aria-expanded="${ups}"><b>${esc(t.name)}</b><span>${inl.length} av 5 spel${kol?` · <i class="flag">${kol} att kolla</i>`:inl.length===5?' · klar':''}</span></button>`;if(!ups)return`<div class="ticket" data-t="${t.id}">${top}</div>`;
-  const nx=rs.length?[1,2,3,4,5].find(q=>q>g&&!t.games[q]?.length)||[1,2,3,4,5].find(q=>!t.games[q]?.length):g,foto=(q,om)=>`<label class="btn ${om?'':'pri'}">${om?'Fota om':'Fota'} ${NAMES[q-1].toLowerCase()}s bingo<input type="file" accept="image/*" multiple hidden class="more" data-g="${q}" aria-label="Fota ${NAMES[q-1].toLowerCase()}s bingo"></label>`;
+  const nx=rs.length?[1,2,3,4,5].find(q=>q>g&&!t.games[q]?.length)||[1,2,3,4,5].find(q=>!t.games[q]?.length):g,foto=(q,om)=>{const f=q>1?` från ${NAMES[q-1].toLowerCase().replace(/n$/,'n')}`:'';return om?'':`<label class="btn pri">Öppna kameran${f}<input type="file" accept="image/*" capture="environment" hidden class="more" data-g="${q}" aria-label="Fota lotten med kameran"></label><label class="btn">Välj bilder<input type="file" accept="image/*" multiple hidden class="more" data-g="${q}" aria-label="Välj bilder på lotten"></label>`};
   return`<div class="ticket" data-t="${t.id}">${top}<input id="nm-${t.id}" class="nm" aria-label="Lottens namn" value="${esc(t.name)}">
   <div class="tabs">${NAMES.map((n,i)=>{const r=t.games[i+1]||[];return`<button data-tab="${i+1}" aria-pressed="${g===i+1}" aria-label="${n}" class="${r.length&&issues(r).bad.size?'warn':''}">${i+1}${r.length?'':' –'}</button>`}).join('')}</div>
   <p class="fl">${flag(rs)}</p>${rs.length?`<div class="er">${[...L].map(c=>`<b>${c}</b>`).join('')}<b>Vinst</b></div>`:''}${grid(t.id,rs)}
-  <div class="row" style="margin-top:10px">${nx?foto(nx):''}${rs.length?foto(g,1):''}<button data-act="row">${rs.length?'Ny rad':'15 tomma rader'}</button>${rs.length?'<button data-act="pop">Ta bort sista raden</button>':''}<button data-act="del">Ta bort lotten</button></div></div>`}).join('')}
+  <div class="row" style="margin-top:10px">${foto(nx||1)}<button data-act="row">${rs.length?'Ny rad':'15 tomma rader'}</button>${rs.length?'<button data-act="pop">Ta bort sista raden</button>':''}<button data-act="del">Ta bort lotten</button></div></div>`}).join('')}
 const grid=(id,rs)=>{const b=issues(rs).bad;return rs.map((r,i)=>`<div class="er">${r.n.map((n,k)=>`<input id="c-${id}-${i}-${k}" data-c="${i}-${k}" inputmode="numeric" maxlength="2" aria-label="Rad ${i+1} ${L[k]}" class="${b.has(i+'-'+k)?'bad':''}" value="${n||''}">`).join('')}<input class="p" id="p-${id}-${i}" data-p="${i}" aria-label="Vinst rad ${i+1}" value="${esc(r.p)}"></div>`).join('')};
 const cur=e=>{const b=e.target.closest('.ticket'),id=b.dataset.t,t=structuredClone(S.items[id]),g=tabs[id];return{b,id,t,g,rs:t.games[g]||[]}};
 $('tix').oninput=e=>{const x=e.target;if(x.type==='file')return;const{b,id,t,g,rs}=cur(e);
@@ -277,13 +278,24 @@ $('tix').onchange=e=>{if(e.target.classList.contains('more')){const f=[...e.targ
 const newT=(name,games={})=>{const id='t'+Date.now().toString(36)+Math.random().toString(36).slice(2,5);tabs[id]=S.g;save(id,{k:'t',name,games,c:Date.now()});return id};
 const nextName=()=>'Lott '+(Math.max(0,...tix().map(t=>+(t.name.match(/^Lott (\d+)$/)||[])[1]||0))+1);
 $('man').onclick=()=>{const id=newT(nextName());tabs[id]=1;oppen=id;document.activeElement?.blur?.();renderLott();document.querySelector(`[data-t="${id}"].ticket`)?.scrollIntoView({block:'center'})};
+const T_RUB=[];
 // Fotoavläsning i mobilen: Tesseract hittar siffrorna, rutnätet och nummerreglerna (varje nummer 1–75 en gång) fångar felen
 let tw;
-async function engine(){if(!window.Tesseract)await new Promise((ok,no)=>{const e=document.createElement('script');e.src='https://cdn.jsdelivr.net/npm/tesseract.js@7.0.0/dist/tesseract.min.js';e.onload=ok;e.onerror=no;document.head.append(e)});return tw??=await Tesseract.createWorker('eng',1)}
+async function engine(){if(!window.Tesseract)await new Promise((ok,no)=>{const e=document.createElement('script');e.src='https://cdn.jsdelivr.net/npm/tesseract.js@7.0.0/dist/tesseract.min.js';e.onload=ok;e.onerror=no;document.head.append(e)});if(!tw){tw=await Tesseract.createWorker('eng',1);const las=tw.recognize.bind(tw);tw.recognize=(c,...a)=>c.width<8||c.height<8?Promise.resolve({data:{text:'',blocks:[]}}):Promise.race([las(c,...a),new Promise((_,n)=>setTimeout(()=>n(Error('tidsgräns')),30000))])}return tw}
 const med=a=>{const b=[...a].sort((x,y)=>x-y);return b.length?b[b.length>>1]:0};
-async function scanCanvas(cv){const w=await engine();await w.setParameters({tessedit_char_whitelist:'0123456789',tessedit_pageseg_mode:'11',user_defined_dpi:'200'});
+async function lasTal(cv){const w=await engine();await w.setParameters({tessedit_char_whitelist:'0123456789',tessedit_pageseg_mode:'11',user_defined_dpi:'200'});
   const {data}=await w.recognize(cv,{},{blocks:true,text:false});let T=[];
   for(const b of data.blocks||[])for(const p of b.paragraphs)for(const l of p.lines)for(const q of l.words){const t=q.text.trim(),v=+t;if(/^\d{1,2}$/.test(t)&&v>=1&&v<=75){const o=q.bbox;T.push({v,c:Math.floor((v-1)/15),x:(o.x0+o.x1)/2,y:(o.y0+o.y1)/2,h:o.y1-o.y0,k:q.confidence})}}
+  return T}
+// Klipper ut varje fristående tal, ställer upp dem på snygga rader och läser alla i ett svep
+async function lasMontage(cv){const w=await engine(),B=cv.boxar||[];if(B.length<12)return lasTal(cv);const T=[],KOL=12,SL=130,RH=84,PER=17*KOL;
+  for(let o=0;o<B.length;o+=PER){const del=B.slice(o,o+PER),m=document.createElement('canvas');m.width=KOL*SL+40;m.height=Math.ceil(del.length/KOL)*RH+40;const k=m.getContext('2d');k.fillStyle='#fff';k.fillRect(0,0,m.width,m.height);k.imageSmoothingQuality='high';
+    del.forEach((b,i)=>{const z=44/b.h,x=20+(i%KOL)*SL+SL/2,y=20+Math.floor(i/KOL)*RH+RH/2,p=b.h*.1;k.drawImage(cv,b.x-b.w/2-p,b.y-b.h/2-p,b.w+2*p,b.h+2*p,x-(b.w/2+p)*z,y-(b.h/2+p)*z,(b.w+2*p)*z,(b.h+2*p)*z)});
+    await w.setParameters({tessedit_char_whitelist:'0123456789',tessedit_pageseg_mode:'6',user_defined_dpi:'200'});const{data}=await w.recognize(m,{},{blocks:true,text:false});
+    const ruta={};for(const b of data.blocks||[])for(const p of b.paragraphs)for(const l of p.lines)for(const q of l.words)for(const y of q.symbols||[]){if(!/^\d$/.test(y.text))continue;const c=y.bbox,i=Math.floor(((c.y0+c.y1)/2-20)/RH)*KOL+Math.floor(((c.x0+c.x1)/2-20)/SL);(ruta[i]??=[]).push({d:y.text,x:c.x0,k:y.confidence})}
+    for(const i in ruta){const z=del[i],a=ruta[i].sort((p,q)=>p.x-q.x),v=+a.map(p=>p.d).join('');if(z&&a.length<3&&v>=1&&v<=75&&(a.length===2||z.w<z.h*.95))T.push({v,c:Math.floor((v-1)/15),x:z.x,y:z.y,h:z.h,k:Math.min(...a.map(p=>p.k))})}}
+  return T}
+async function scanCanvas(cv){const w=await engine();let T=await lasMontage(cv);
   if(T.length<12)return null;const H0=med(T.map(t=>t.h));T=T.filter(t=>t.h>H0*.6&&t.h<H0*1.6);
   // lutning ur grannpar på samma rad
   const sl=[];for(const a of T)for(const b of T)if(b.c===a.c+1){const dx=b.x-a.x,dy=b.y-a.y;if(dx>H0&&Math.abs(dy)<dx*.3&&Math.abs(dy)<H0*1.2)sl.push(dy/dx)}
@@ -292,7 +304,7 @@ async function scanCanvas(cv){const w=await engine();await w.setParameters({tess
   const pts=[];for(const a of T)for(const b of T)if(b.c>a.c&&Math.abs(b.Y-a.Y)<H0*.6)pts.push((b.X-a.X)/(b.c-a.c));const B=med(pts.filter(x=>x>H0*.8));if(!B)return null;
   const Y0=med(T.map(t=>t.Y));const base=T.map(t=>({Y:t.Y-Y0,o:t.X-B*t.c}));let A=med(base.map(q=>q.o)),K=0;
   for(let i=0;i<4;i++){const g=base.filter(q=>Math.abs(q.o-A-K*q.Y)<B*.45),n=g.length,my=g.reduce((z,q)=>z+q.Y,0)/n,mo=g.reduce((z,q)=>z+q.o,0)/n,d=g.reduce((z,q)=>z+(q.Y-my)**2,0);K=d?g.reduce((z,q)=>z+(q.Y-my)*(q.o-mo),0)/d:0;A=mo-K*my}
-  const cx=(c,Y)=>A+K*(Y-Y0)+B*c;T=T.filter(t=>Math.abs(t.X-cx(t.c,t.Y))<B*.35).sort((a,b)=>a.Y-b.Y);
+  const cx=(c,Y)=>A+K*(Y-Y0)+B*c;T=T.filter(t=>Math.abs(t.X-cx(t.c,t.Y))<B*.55).sort((a,b)=>a.Y-b.Y);
   let R=[];for(const t of T){const r=R[R.length-1];if(r&&t.Y-med(r.map(q=>q.Y))<H0*.65)r.push(t);else R.push([t])}
   R=R.filter(r=>r.length>1);if(R.length<2)return null;let ys=R.map(r=>med(r.map(q=>q.Y)));const gap=med(ys.slice(1).map((y,i)=>y-ys[i]));
   for(let i=ys.length-1;i>0&&ys.length<15;i--){const n=Math.round((ys[i]-ys[i-1])/gap);if(n===2&&(ys[i]-ys[i-1])/gap>1.8){ys.splice(i,0,(ys[i]+ys[i-1])/2);R.splice(i,0,[])}}
@@ -303,10 +315,16 @@ async function scanCanvas(cv){const w=await engine();await w.setParameters({tess
   dedupe();
   // andra försöket: läs varje tom ruta för sig, uppförstorad
   await w.setParameters({tessedit_pageseg_mode:'8'});let tries=0;
-  for(let i=0;i<G.length;i++)for(let c=0;c<5;c++)if(!G[i].o[c]&&tries++<30){const X=cx(c,ys[i]),Y=ys[i],n=1+s*s,x=(X-s*Y)/n,y=(Y+s*X)/n,W=Math.min(B*.84,H0*3),h=Math.min(gap*.92,H0*1.9),z=90/h,q=document.createElement('canvas');q.width=W*z+40;q.height=130;const k=q.getContext('2d');k.fillStyle='#fff';k.fillRect(0,0,q.width,130);k.drawImage(cv,x-W/2,y-h/2,W,h,20,20,W*z,90);
-    const t=(await w.recognize(q)).data.text.trim(),v=+t;if(/^\d{1,2}$/.test(t)&&v>=1&&Math.floor((v-1)/15)===c&&!G.some(r=>r.o[c]===v)){G[i].o[c]=v;G[i].k[c]=40}}
+  for(let i=0;i<G.length;i++)for(let c=0;c<5;c++)if(!G[i].o[c]&&tries++<30){const gk=T.filter(t=>t.c===c).sort((p,q)=>Math.abs(p.Y-ys[i])-Math.abs(q.Y-ys[i])).slice(0,4),gr=R[i].slice().sort((p,q)=>Math.abs(p.c-c)-Math.abs(q.c-c)).slice(0,2),X=gk.length>1?gk.reduce((z,t)=>z+t.X-K*(t.Y-ys[i]),0)/gk.length:cx(c,ys[i]),Y=gr.length?gr.reduce((z,t)=>z+t.Y,0)/gr.length:ys[i],n=1+s*s,x=(X-s*Y)/n,y=(Y+s*X)/n,W=Math.min(B*.84,H0*3),h=Math.min(gap*.92,H0*1.9),z=90/h,q=document.createElement('canvas');q.width=W*z+40;q.height=130;const k=q.getContext('2d');k.fillStyle='#fff';k.fillRect(0,0,q.width,130);k.drawImage(cv,x-W/2,y-h/2,W,h,20,20,W*z,90);
+    const saknas=new Set(Array.from({length:15},(_,z)=>c*15+z+1).filter(v=>!G.some(r=>r.o[c]===v)));
+    for(const p of['8','7','13']){await w.setParameters({tessedit_pageseg_mode:p});const t=(await w.recognize(q)).data.text.replace(/\D/g,'');T_RUB.push(i+'/'+c+':'+t);const v=+t;if(t.length<3&&saknas.has(v)){G[i].o[c]=v;G[i].k[c]=40;break}
+      // en siffra räcker om bara ett av kolumnens saknade nummer passar
+      const m=[...saknas].filter(v=>t.length>1&&String(v).length===2&&t.includes(String(v)));if(m.length===1){G[i].o[c]=m[0];G[i].k[c]=30;break}}}
   infer();return G.map(r=>({n:r.o,p:''}))}
-async function toCanvas(f){const u=URL.createObjectURL(f);try{const im=new Image();im.src=u;await im.decode();const s=Math.min(2.5,2200/Math.max(im.naturalWidth,im.naturalHeight)),c=document.createElement('canvas');c.width=im.naturalWidth*s;c.height=im.naturalHeight*s;c.getContext('2d',{willReadFrequently:true}).drawImage(im,0,0,c.width,c.height);return c}finally{URL.revokeObjectURL(u)}}
+async function oppna(f){const u=URL.createObjectURL(f),im=new Image();im.src=u;try{await im.decode();
+  // Rita upp hela fotot rättvänt en gång. Safari klipper annars fel i foton som mobilen lagrat vridna
+  const s=Math.min(1,3400/Math.max(im.naturalWidth,im.naturalHeight)),c=document.createElement('canvas');c.width=Math.round(im.naturalWidth*s);c.height=Math.round(im.naturalHeight*s);const k=c.getContext('2d',{willReadFrequently:true});k.imageSmoothingQuality='high';k.drawImage(im,0,0,c.width,c.height);return c}finally{URL.revokeObjectURL(u)}}
+function utsnitt(im,x,y,w,h,max,upp=2.5){const s=Math.min(upp,max/Math.max(w,h)),c=document.createElement('canvas');c.width=w*s;c.height=h*s;const k=c.getContext('2d',{willReadFrequently:true});k.imageSmoothingQuality='high';k.drawImage(im,x,y,w,h,0,0,c.width,c.height);return c}
 // Rensar bilden: lokal tröskling, sammanhängande former, bara former i sifferhöjd ritas ut, upprätade
 function shapes(cv){const W=cv.width,H=cv.height,px=cv.getContext('2d').getImageData(0,0,W,H).data,N=W*H,g=new Uint8Array(N);for(let i=0;i<N;i++)g[i]=(px[i*4]*77+px[i*4+1]*150+px[i*4+2]*29)>>8;
   const I=new Float64Array((W+1)*(H+1));for(let y=0;y<H;y++){let r=0;for(let x=0;x<W;x++){r+=g[y*W+x];I[(y+1)*(W+1)+x+1]=I[y*(W+1)+x+1]+r}}
@@ -316,17 +334,36 @@ function shapes(cv){const W=cv.width,H=cv.height,px=cv.getContext('2d').getImage
   return{W,H,lab,C,g}}
 function heights(C,H){const d=C.filter(c=>c.h>H/140&&c.h<H/8&&c.w<c.h*1.1&&c.w>c.h*.12&&c.n>c.w*c.h*.12&&c.n<c.w*c.h*.92),pk=[];let left=d.map(c=>c.h);
   for(let k=0;k<3;k++){let best=0,bh=0;for(const h of new Set(left)){const n=left.filter(q=>q>h*.88&&q<h*1.14).length;if(n>best){best=n;bh=h}}if(best<40)break;pk.push([med(left.filter(q=>q>bh*.88&&q<bh*1.14)),d]);left=left.filter(q=>q<bh*.8||q>bh*1.25)}return pk}
-function clean(S,h,d){const D=d.filter(c=>c.h>h*.72&&c.h<h*1.32),pt=D.map(c=>[(c.x0+c.x1)/2,(c.y0+c.y1)/2]);let ba=0,bs=0;
+function clean(S,h,d){const D=[...d,...S.C.filter(c=>c.w>=c.h*1.1&&c.w<c.h*2.1&&c.n>c.w*c.h*.2&&c.n<c.w*c.h*.8)].filter(c=>c.h>h*.72&&c.h<h*1.32),pt=D.map(c=>[(c.x0+c.x1)/2,(c.y0+c.y1)/2]);let ba=0,bs=0;
   for(let a=-15;a<=15;a+=.5){const s=Math.sin(a*Math.PI/180),c=Math.cos(a*Math.PI/180),m={};for(const[x,y]of pt){const k=Math.round((y*c-x*s)/(h*.35));m[k]=(m[k]||0)+1}let z=0;for(const k in m)z+=m[k]**2;if(z>bs){bs=z;ba=a}}
-  const keep=new Uint8Array(S.C.length+1);D.forEach(c=>keep[c.id]=1);const z=Math.min(2,42/h),c1=document.createElement('canvas');c1.width=S.W;c1.height=S.H;const k1=c1.getContext('2d'),im=k1.createImageData(S.W,S.H),o=im.data;
+  const keep=new Uint8Array(S.C.length+1);D.forEach(c=>keep[c.id]=1);const z=Math.min(2,42/h,Math.sqrt(9e6/(S.W*S.H*1.35))),c1=document.createElement('canvas');c1.width=S.W;c1.height=S.H;const k1=c1.getContext('2d'),im=k1.createImageData(S.W,S.H),o=im.data;
   for(let i=0;i<S.lab.length;i++){const v=keep[S.lab[i]]?0:255;o[i*4]=o[i*4+1]=o[i*4+2]=v;o[i*4+3]=255}k1.putImageData(im,0,0);
-  const r=ba*Math.PI/180,cs=Math.abs(Math.cos(r)),sn=Math.abs(Math.sin(r)),w=(S.W*cs+S.H*sn)*z,H=(S.W*sn+S.H*cs)*z,c2=document.createElement('canvas');c2.width=w;c2.height=H;const k=c2.getContext('2d');k.fillStyle='#fff';k.fillRect(0,0,w,H);k.translate(w/2,H/2);k.rotate(-r);k.scale(z,z);k.imageSmoothingQuality='high';k.drawImage(c1,-S.W/2,-S.H/2);return c2}
+  const r=ba*Math.PI/180,cs=Math.abs(Math.cos(r)),sn=Math.abs(Math.sin(r)),w=(S.W*cs+S.H*sn)*z,H=(S.W*sn+S.H*cs)*z,c2=document.createElement('canvas');c2.width=w;c2.height=H;const k=c2.getContext('2d');k.fillStyle='#fff';k.fillRect(0,0,w,H);k.translate(w/2,H/2);k.rotate(-r);k.scale(z,z);k.imageSmoothingQuality='high';k.drawImage(c1,-S.W/2,-S.H/2);const fr=(x,y)=>{const X=x-S.W/2,Y=y-S.H/2,c=Math.cos(r),q=Math.sin(r);return[(X*c+Y*q)*z+w/2,(-X*q+Y*c)*z+H/2]},Q=D.map(c=>{const[x,y]=fr((c.x0+c.x1)/2,(c.y0+c.y1)/2);return{x0:x-c.w*z/2,x1:x+c.w*z/2,y,h:c.h*z}}).sort((a,b)=>a.x0-b.x0),kedja=[];
+  for(const q of Q){let b=null;for(let i=kedja.length-1;i>=0&&!b;i--){const e=kedja[i];if(Math.abs(e.y-q.y)<q.h*.4&&q.x0-e.x1<q.h*.45&&q.x0-e.x1>-q.h*.6)b=e}if(b){b.n++;b.x1=Math.max(b.x1,q.x1);b.h=Math.max(b.h,q.h);b.y=(b.y+q.y)/2}else kedja.push({...q,n:1})}
+  c2.boxar=kedja.filter(e=>e.n<3&&e.x1-e.x0<e.h*2.1).map(e=>({x:(e.x0+e.x1)/2,y:e.y,w:e.x1-e.x0,h:e.h}));c2.bak=(x,y)=>{const X=(x-w/2)/z,Y=(y-H/2)/z,c=Math.cos(r),q=Math.sin(r);return[X*c-Y*q+S.W/2,X*q+Y*c+S.H/2]};return c2}
 async function scanPhoto(cv){const S=shapes(cv);let best=null,bn=0;for(const[h,d]of heights(S.C,S.H)){const r=await scanCanvas(clean(S,h,d));if(!r)continue;const n=r.reduce((z,q)=>z+q.n.filter(Boolean).length,0);if(n>bn){bn=n;best=r}if(n>=65)break}return bn>=15?best:null}
+// Hittar alla rutnät i fotot: varje nummer avslöjar sin kolumn, så talen pekar ut var rutnätets vänsterkant ligger
+function hittaNat(T){if(T.length<12)return[];const H=med(T.map(t=>t.h));T=T.filter(t=>t.h>H*.6&&t.h<H*1.6);const dx=[];
+  for(const a of T){let b=null;for(const q of T)if(q!==a&&q.x>a.x&&Math.abs(q.y-a.y)<H*.8&&(!b||q.x<b.x))b=q;if(b&&b.c===a.c+1&&b.x-a.x<H*6)dx.push(b.x-a.x)}
+  if(dx.length<8)return[];const B=med(dx),P=T.map(t=>({...t,o:t.x-B*t.c})).sort((a,b)=>a.o-b.o),gr=[];for(const p of P){const g=gr[gr.length-1];if(g&&p.o-g[g.length-1].o<B*.55)g.push(p);else gr.push([p])}
+  return gr.filter(g=>g.length>=14&&new Set(g.map(p=>p.c)).size===5).map(g=>{const ys=g.map(p=>p.y).sort((a,b)=>a-b),n=ys.length;return{x0:med(g.map(p=>p.o)),B,H,y0:ys[Math.floor(n*.02)],y1:ys[Math.ceil(n*.98)-1],n}}).sort((a,b)=>a.x0-b.x0)}
+// Banden i vinstkolumnen är gröna i spel 1 och 3, röda i 2 och 4, svarta i 5
+function bandfarg(c){const d=c.getContext('2d').getImageData(0,0,c.width,c.height).data;let r=0,g=0,n=0;for(let i=0;i<d.length;i+=16){n++;const R=d[i],G=d[i+1],Bl=d[i+2];if(R>90&&R>G*1.75&&R>Bl*1.6)r++;else if(G>45&&G>R*1.35&&G>Bl*1.02)g++}r/=n;g/=n;return r>.025&&r>g*1.5?'r':g>.025&&g>r*1.5?'g':r<.012&&g<.012?'s':'?'}
+// Läser "2:ANS BINGO" ovanför rutnätet (guldtext på röd, grön eller svart botten)
+async function lasRubrik(im,rutor){const w=await engine();for(const v of rutor){if(v[2]<30||v[3]<12)continue;const c=utsnitt(im,...v,1300,5),k=c.getContext('2d'),d=k.getImageData(0,0,c.width,c.height),a=d.data;for(const gr of[140,115,165]){const e=k.createImageData(c.width,c.height),o=e.data;for(let i=0;i<a.length;i+=4){const m=Math.min(a[i],a[i+1]),guld=m>gr&&a[i]>a[i+2]*1.12;o[i]=o[i+1]=o[i+2]=guld?0:255;o[i+3]=255}k.putImageData(e,0,0);
+    for(const p of['6','11']){await w.setParameters({tessedit_char_whitelist:'12345:ANSBIGO',tessedit_pageseg_mode:p});const t=(await w.recognize(c)).data.text.replace(/\s/g,''),q=t.match(/([1-5]):?;?A?N?S?B?I?N?G?O?/),z=t.match(/([1-5])[:.]?(?:AN|A?NS|ANS|.{0,3}BIN|.{0,4}ING)/);T_RUB.push(t.slice(0,40));if(z)return+z[1]}}}return 0}
+async function lasFoto(im,steg){const W=im.width,H=im.height,cv=utsnitt(im,0,0,W,H,2400),f=W/cv.width,S=shapes(cv);let best=null,nat=[];
+  for(const[h,d]of heights(S.C,S.H)){const c=clean(S,h,d),n=hittaNat(await lasMontage(c));if(n.reduce((z,q)=>z+q.n,0)>nat.reduce((z,q)=>z+q.n,0)){nat=n;best=c}if(nat.length&&nat.reduce((z,q)=>z+q.n,0)>nat.length*55)break}
+  const ut=[];for(const[i,g]of nat.entries()){steg?.(i+1,nat.length);const ram=(a,b)=>{const p=[[a,g.y0-g.H*1.5],[b,g.y0-g.H*1.5],[a,g.y1+g.H*1.5],[b,g.y1+g.H*1.5]].map(q=>best.bak(...q)),xs=p.map(q=>q[0]*f),ys=p.map(q=>q[1]*f),x=Math.max(0,Math.min(...xs)),y=Math.max(0,Math.min(...ys));return[x,y,Math.min(W,Math.max(...xs))-x,Math.min(H,Math.max(...ys))-y]};
+    const rs=await scanPhoto(utsnitt(im,...ram(g.x0-g.B*.75,g.x0+g.B*4.75),2000,4));if(!rs)continue;let farg='?';const bw=g.B,ph=(g.y1-g.y0)/14,rub=(a,b,c,d)=>{const p=[[a,c],[b,c],[a,d],[b,d]].map(q=>best.bak(...q)),xs=p.map(q=>q[0]*f),ys=p.map(q=>q[1]*f),x=Math.max(0,Math.min(...xs)),y=Math.max(0,Math.min(...ys));return[x,y,Math.min(W,Math.max(...xs))-x,Math.min(H,Math.max(...ys))-y]};const siffra=await lasRubrik(im,[rub(g.x0-bw*3.6,g.x0+bw*4.7,g.y0-ph*3.6,g.y0-ph*1.45),rub(g.x0-bw*3.7,g.x0-bw*.4,g.y0-ph*1.6,g.y0-ph*.35)]);const v=ram(g.x0-g.B*3.6,g.x0-g.B*.8);if(v[2]>20&&v[3]>20)farg=bandfarg(utsnitt(im,...v,500));ut.push({rs,farg,siffra,i:Math.round((g.x0-nat[0].x0)/(g.B*8.8))})}
+  if(!ut.length){const rs=await scanPhoto(utsnitt(im,0,0,W,H,2200));if(rs)ut.push({rs,farg:'?',siffra:0,i:0})}return ut}
+// Vilket spel börjar fotot på? Bandens färger ska stämma; annars gäller det spel man tryckte på
+function startspel(ut,g){const F=' grgrs',sist=Math.max(...ut.map(u=>u.i)),p=s=>ut.reduce((z,u)=>z+(u.siffra?u.siffra===s+u.i?2:-.5:0)+(u.farg==='?'?0:F[s+u.i]===u.farg?1.5:-1.5),0)+(s===g?.5:0);let b=0,bp=-99;for(let s=1;s+sist<=5;s++)if(p(s)>bp){bp=p(s);b=s}return b||1}
 let scanning=false;
-async function scan(files,id,g){if(scanning||!files.length)return;scanning=true;const m=t=>$('msg').textContent=t;let ok=0,bad=0;
-  try{for(const f of files){if(g>5)break;m(`Läser ${NAMES[g-1].toLowerCase()}s bingo … Första gången tar det lite längre.`);let rs=null;try{rs=await scanPhoto(await toCanvas(f))}catch(e){console.warn(e);if(!tw)throw e}
-      if(rs){const t=structuredClone(S.items[id]);if(t.del)return;t.games[g]=rs;save(id,t);tabs[id]=g;oppen=id;ok++}else bad++;document.activeElement?.blur?.();renderLott();ring(true);g++}
-    m(ok?`Klart: ${ok} spel inläst${ok>1?'a':''}. Jämför med papperet.${bad?` ${bad} foto gick inte att läsa.`:''}`:'Hittade inget rutnät i fotot. Fota närmare, rakare och bara ett spel, eller välj 15 tomma rader och fyll i.')}
+async function scan(files,id,g){if(scanning||!files.length)return;scanning=true;const m=t=>$('msg').textContent=t,klara=[];let bad=0;
+  try{for(const[i,f]of files.entries()){const nr=files.length>1?`Foto ${i+1} av ${files.length}: `:'';m(nr+'letar efter bingospel …');let ut=[];try{ut=await lasFoto(await oppna(f),(a,b)=>m(`${nr}läser spel ${a} av ${b} …`))}catch(e){console.warn(e);if(!tw)throw e}
+      if(!ut.length){bad++;continue}const t=structuredClone(S.items[id]);if(t.del)return;const s0=startspel(ut,Math.min(g,5));let sist=s0;for(const u of ut){const q=s0+u.i;if(q<=5){t.games[q]=u.rs;klara.push(q);sist=q}}save(id,t);tabs[id]=s0;g=sist+1;oppen=id;document.activeElement?.blur?.();renderLott();ring(true)}
+    const u=[...new Set(klara)].sort();m(u.length?`Klart! Läste spel ${u.join(', ')}. Jämför med papperet.${bad?` ${bad} foto gick inte att läsa.`:''}`:'Hittade inget rutnät i fotot. Fota närmare och rakare, eller välj 15 tomma rader och fyll i.')}
   catch{m('Avläsningen kunde inte starta. Kontrollera nätet och försök igen, eller fyll i för hand.')}finally{scanning=false}}
 
 function view(v){S.view=v;local();$('play').hidden=v!=='play';$('lott').hidden=v!=='lott';$('vPlay').setAttribute('aria-pressed',v==='play');$('vLott').setAttribute('aria-pressed',v==='lott');render();scrollTo(0,0)}
@@ -341,6 +378,6 @@ view(S.view);ring(true);
 let n=0;const tick=()=>{n++;kollaTid();if(on&&live&&Date.now()-liveT>1500){eat(live);live=''}if(on&&n%20===0)op('puls');if(on&&n%10===0)auto();if(queue.length&&n%4===0){err='';flush()}if((!document.hidden||kod)&&n%4===0)poll()};
 try{new Worker(URL.createObjectURL(new Blob(['setInterval(()=>postMessage(0),500)']))).onmessage=tick}catch{setInterval(tick,500)}
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)poll()});if(kod)for(const i of['host','undo','clr'])$(i).hidden=false;poll();if(kod){$('bm').href='javascript:'+encodeURIComponent(`window.BINGOKOD="${kod}";var s=document.createElement('script');s.src='https://vlassl.github.io/bingokollen/lasare.js?'+Date.now();document.head.append(s);void 0`);$('bm').onclick=e=>{e.preventDefault();say('Dra knappen till bokmärkesraden i stället för att klicka på den här.')}}
-window.__t={parse,eat,scanPhoto,toCanvas,shapes,heights,clean,get live(){return S.live}};
+window.__t={T_RUB,lasTal,lasMontage,utsnitt,shapes,heights,clean,med,parse,eat,lasFoto,oppna,hittaNat,startspel,get live(){return S.live}};
 }
 </script></body></html>
