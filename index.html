@@ -11,7 +11,7 @@
 body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 "JetBrains Mono",ui-monospace,monospace;overflow-x:clip}
 h1,h2,.big{font-family:Fraunces,Georgia,serif;line-height:1.08;margin:0}h2{font-size:23px;margin:26px 0 10px}p{margin:8px 0}
 main{max-width:760px;margin:auto;padding:0 14px 70px}
-button,.btn{font:600 15px/1.2 "JetBrains Mono",monospace;min-height:44px;padding:10px 14px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer;display:inline-flex;align-items:center;justify-content:center;text-align:center}
+button,.btn{text-decoration:none;font:600 15px/1.2 "JetBrains Mono",monospace;min-height:44px;padding:10px 14px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer;display:inline-flex;align-items:center;justify-content:center;text-align:center}
 .pri{background:var(--red);border-color:var(--red);color:#fff}
 :focus-visible{outline:3px solid var(--yel);outline-offset:2px}
 input{font:600 16px "JetBrains Mono",monospace;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:8px;min-height:44px;padding:4px 8px;width:100%}
@@ -51,8 +51,9 @@ details{border-top:1px solid var(--line)}summary{padding:12px 0;cursor:pointer;f
 <p id="link" class="mut" role="status">Ansluter …</p>
 <div class="row"><button id="snd" class="pri">Slå på ljud och testa larmet</button><button id="undo" hidden>Ångra senaste</button></div>
 <p class="mut">Håll sidan öppen och ljudet på under sändningen. Larmet kommer inte om mobilen är låst.</p>
-<div id="host" class="ticket" hidden><b>Värdläge</b><p>Du styr dragningen för alla. Tryck på numren på tavlan, eller låt datorn lyssna på fliken med TV4 Play.</p>
-<div class="row"><button id="listen" aria-pressed="false">Lyssna på tv-fliken</button></div>
+<div id="host" class="ticket" hidden><b>Värdläge</b><p>Du styr dragningen för alla. Numren hämtas ur tv-bilden av Bingoläsaren, eller trycks in på tavlan.</p>
+<p><b>Starta Bingoläsaren i Chrome på datorn:</b> dra knappen nedan till bokmärkesraden. Öppna sändningen på TV4 Play, klicka på bokmärket och låt fliken vara framme.</p>
+<div class="row"><a class="btn pri" id="bm" draggable="true" href="#">Bingoläsaren</a><button id="listen" aria-pressed="false">Reserv: lyssna på flik</button></div>
 <p id="heard" role="status"></p><pre id="raw" class="mut" style="white-space:pre-wrap;max-height:170px;overflow:auto;margin:0"></pre></div>
 <h2>Närmast bingo</h2><div id="near"></div>
 <h2>Hela lotterna</h2><div id="full"></div>
@@ -250,7 +251,7 @@ const awake=async()=>{try{await navigator.wakeLock?.request('screen')}catch{}};a
 view(S.view);ring(true);
 let n=0;const tick=()=>{n++;if(on&&live&&Date.now()-liveT>1500){eat(live);live=''}if(on&&n%20===0)op('puls');if(on&&n%10===0)auto();if(queue.length&&n%4===0){err='';flush()}if((!document.hidden||kod)&&n%4===0)poll()};
 try{new Worker(URL.createObjectURL(new Blob(['setInterval(()=>postMessage(0),500)']))).onmessage=tick}catch{setInterval(tick,500)}
-document.addEventListener('visibilitychange',()=>{if(!document.hidden)poll()});if(kod)for(const i of['host','undo','clr'])$(i).hidden=false;poll();
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)poll()});if(kod)for(const i of['host','undo','clr'])$(i).hidden=false;poll();if(kod){$('bm').href='javascript:'+encodeURIComponent(`window.BINGOKOD="${kod}";var s=document.createElement('script');s.src='https://vlassl.github.io/bingokollen/lasare.js?'+Date.now();document.head.append(s);void 0`);$('bm').onclick=e=>{e.preventDefault();say('Dra knappen till bokmärkesraden i stället för att klicka på den här.')}}
 window.__t={parse,eat,scanPhoto,toCanvas,shapes,heights,clean,get live(){return S.live}};
 }
 </script></body></html>
