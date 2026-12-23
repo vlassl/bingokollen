@@ -67,7 +67,7 @@ details{border-top:1px solid var(--line)}summary{padding:12px 0;cursor:pointer;f
 #msg:not(:empty){position:sticky;top:8px;z-index:3;background:#2a0c15;color:#fff;padding:12px 14px;border-radius:12px}
 .tabs{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:5px;margin:10px 0}.tabs button{padding:4px;background:var(--bg)}.tabs button[aria-pressed=true]{background:var(--red);color:#fff}
 .tabs .warn::after{content:"!";color:var(--bad);margin-left:3px}.tabs [aria-pressed=true].warn::after{color:var(--yel)}
-.er{display:grid;grid-template-columns:repeat(5,minmax(0,1fr)) minmax(0,1.5fr);gap:4px;margin-bottom:4px}.er input{text-align:center;padding:2px}.er input.p{font-size:16px;font-weight:400}
+.er{display:grid;grid-template-columns:repeat(5,minmax(0,1fr)) minmax(0,2.3fr);gap:4px;margin-bottom:4px}.er input{text-align:center;padding:2px}.er input.p{font-size:16px;font-weight:400}
 .er b{text-align:center}.er input.bad{border:2px solid var(--bad);color:var(--bad)}
 .flag{color:var(--bad);font-weight:600}
 </style>
@@ -76,7 +76,7 @@ details{border-top:1px solid var(--line)}summary{padding:12px 0;cursor:pointer;f
 <p>Två foton räcker per lott: <b>1–3</b> på det ena och <b>4–5</b> på det andra.</p>
 <div class="row"><button class="pri" id="man">Ny lott</button></div>
 </div><p id="msg" role="status"></p>
-<div id="tix"></div>
+<div id="vinster" aria-live="polite"></div><div id="tix"></div>
 
 </section>
 </main>
@@ -96,7 +96,7 @@ details{border-top:1px solid var(--line)}summary{padding:12px 0;cursor:pointer;f
 <li>Tryck på <b>Lotter</b> och sedan <b>Ny lott</b>.</li>
 <li>Tryck på <b>Öppna kameran</b> och fota spel 1–3. Tryck en gång till och fota spel 4–5. Appen läser själv vilka spel det är.</li>
 <li>Lägg lotten platt, fota rakt ovanifrån i bra ljus och låt lotten fylla bilden.</li>
-<li>Jämför med papperet. Tryck på en ruta för att rätta den.</li>
+<li>Appen läser både nummer och vinster. Jämför med papperet och tryck på en ruta för att rätta den.</li>
 <li>Fler lotter? Tryck på <b>Ny lott</b> igen. Du kan ha så många du vill.</li></ol>
 <h3>Ställ in mobilen</h3><ol>
 <li>Stäng av autolås. iPhone: Inställningar, Skärm och ljusstyrka, Autolås, Aldrig.</li>
@@ -106,7 +106,7 @@ details{border-top:1px solid var(--line)}summary{padding:12px 0;cursor:pointer;f
 <li>Låt sidan ligga framme. Larmet kommer inte om mobilen är låst eller om du byter app.</li>
 <li>Hesa Fredrik tutar ungefär en minut före varje bingospel.</li>
 <li>Under <b>Närmast bingo</b> ser du vilka nummer du väntar på.</li>
-<li>Vid larm: kontrollera raden mot papperslotten.</li></ol>
+<li>Under <b>Lotter</b> prickas numren av på varje lott, och dina vinster samlas högst upp.</li><li>Vid larm: kontrollera raden mot papperslotten.</li></ol>
 <p class="mut">Numren följer TV4 Play och kan komma lite senare än på vanlig tv.</p>
 <button class="pri" id="gok">Då kör vi</button></div></div>
 <button id="hesa" hidden aria-live="assertive"></button>
@@ -131,6 +131,8 @@ header #salte,header #salte:active{position:absolute;left:0;top:0;width:36%;heig
 #hesa:not([hidden]){position:fixed;left:10px;right:10px;bottom:calc(14px + env(safe-area-inset-bottom));z-index:7;max-width:560px;margin:auto;display:flex;gap:6px;align-items:flex-end;justify-content:flex-start;text-align:left;padding:14px 16px 0 4px;border:5px solid #ffd02e;border-radius:24px;background:linear-gradient(#e8345a,#b5122f);color:#fff;box-shadow:0 8px 0 #6d0819,0 16px 40px #000a;animation:hesa .22s linear infinite alternate;overflow:hidden}
 #hesa img{width:112px;height:auto;flex:none;transform:scaleX(-1)}#hesa span{padding-bottom:16px;font-size:22px;line-height:1.15}#hesa b{display:block;color:#ffd02e;font-size:28px}@keyframes hesa{from{transform:rotate(-.7deg)}to{transform:rotate(.7deg)}}
 .kulor{display:flex;flex-wrap:wrap;gap:5px}.kulor i{font:800 14px/30px "JetBrains Mono",monospace;width:30px;height:30px;border-radius:50%;color:#fff;text-align:center;box-shadow:inset 0 -3px 0 #0003,inset 3px 3px 5px #ffffff55;text-shadow:0 1px 1px #0006}.kulor i.sist{outline:3px solid #ffd02e;outline-offset:1px}
+.er input.p{font:600 13px/1.2 system-ui,sans-serif;letter-spacing:-.02em;padding:2px 1px}.er input.p:focus{font-size:16px}.er input.hit{background:#ffd02e;color:#2a0c15;border-color:#d9a400;font-weight:800}.er.vann{background:#1c7f4b;border-radius:10px;box-shadow:0 0 0 4px #1c7f4b;margin:8px 0}.vm{color:#1c7f4b;font-weight:700;font-style:normal}.tabs button.vinst{box-shadow:inset 0 0 0 3px #1c7f4b}
+#vinster:not(:empty){background:#e9f8ef;border:3px solid #1c7f4b;border-radius:18px;padding:12px 14px;margin:0 0 14px}#vinster h2{margin:0 0 6px;color:#14603a}#vinster p{margin:6px 0 0}#vinster b{color:#14603a}
 #rad:not(:empty){margin:2px 0 14px;padding:10px;background:#fff7d6;border-radius:16px}#rad p{margin:0 0 7px;font-weight:600;font-size:14px}.drag{padding:10px 0;border-top:2px dashed #f3c6d0}.drag:first-child{border:0}.drag p{margin:0 0 7px}.drag b{font:800 18px Fraunces,Georgia,serif}
 #hjalp{background:linear-gradient(#4aa3ff,#1769c2);color:#fff;box-shadow:0 4px 0 #0d437f}
 .band{grid-template-columns:34px minmax(0,1fr)}.band>b{border-radius:12px;font:800 24px Fraunces,serif;text-shadow:0 2px 0 #0004;box-shadow:inset 0 -5px 0 #0003}
@@ -203,7 +205,7 @@ addEventListener('pointerdown',audio,true);addEventListener('keydown',audio,true
 function tone(f,t,l,v=.35){if(!ac)return;const o=ac.createOscillator(),g=ac.createGain(),s=ac.currentTime+t;o.type='square';o.frequency.value=f;g.gain.setValueAtTime(v,s);g.gain.exponentialRampToValueAtTime(.001,s+l);o.connect(g).connect(ac.destination);o.start(s);o.stop(s+l)}
 const fan=()=>{[523,659,784,1047,784,1047].forEach((f,i)=>tone(f,i*.14,i>4?.6:.2));try{navigator.vibrate?.([300,100,300])}catch{}};
 function alarm(list,test){const a=$('alarm');clearInterval(loop);
-  const bild=document.querySelector('#logga image').getAttribute('href');a.innerHTML=`<img alt="" src="${bild}"><div class="big">BINGO!</div><div class="ruta">`+(test?'<p>Så här låter och ser det ut.</p>':list.map(x=>`<div><b>${esc(x.t.name)}</b> · ${NAMES[x.g-1]}, rad ${x.i+1}${nums(x.r,new Set(x.r.n))}${x.r.p?`<p>Vinst på raden: ${esc(x.r.p)}</p>`:''}</div>`).join('')+'<p>Kontrollera mot papperslotten.</p>')+'</div><button id="ok">Stäng larmet</button>';
+  const bild=document.querySelector('#logga image').getAttribute('href');a.innerHTML=`<img alt="" src="${bild}"><div class="big">BINGO!</div><div class="ruta">`+(test?'<p>Så här låter och ser det ut.</p>':list.map(x=>`<div><b>${esc(x.t.name)}</b> · ${NAMES[x.g-1]}, rad ${x.i+1}${nums(x.r,new Set(x.r.n))}<p>Vinst på raden: ${esc(x.r.p||'står till vänster på papperslotten')}</p></div>`).join('')+'<p>Kontrollera mot papperslotten.</p>')+'</div><button id="ok">Stäng larmet</button>';
   a.hidden=false;$('ok').onclick=()=>{a.hidden=true;clearInterval(loop)};$('ok').focus();fan();konf(160);let k=0;if(!test)loop=setInterval(()=>{if(++k>9)clearInterval(loop);else{fan();konf(110,Math.random()*innerWidth,innerHeight*.3)}},2200)}
 let ignore=new Set();
 function mark(n,voice){if(!kod||!S.live)return false;const g=S.live.cur,D=draw(g),i=D.indexOf(n);
@@ -217,7 +219,7 @@ function renderPlay(){const g=S.g,D=draw(g),nyss=g===forrG&&D.length===forrN+1&&
   $('games').innerHTML=NAMES.map((n,i)=>`<button data-g="${i+1}" aria-pressed="${g===i+1}" aria-label="${n}s bingo">${i+1}<small>${show?TIMES[i]:n}</small></button>`).join('');
   $('now').innerHTML=(last?`<div class="ball ${nyss?'ny':''} c${let_(last)}"><small>${let_(last)}</small>${last}</div>`:'<div class="ball">–</div>')+`<div><div class="big">${win.length?win.length+(win.length>1?' bingorader!':' bingorad!'):want.size?'Väntar på '+[...want].sort((a,b)=>a-b).slice(0,6).map(n=>let_(n)+n).join(', '):NAMES[g-1]+'s bingo'}</div><div class="mut">${D.length} dragna${D.length>1?'':D.length?'':(kod?' · tryck på numret när det ropas ut':' · numren kommer automatiskt')}</div></div>`;
   $('now').classList.toggle('nara',want.size>0&&!win.length);if(nyss)konf(R.some(x=>x.r.n.includes(last))?34:12,70,190);$('board').inert=!kod;$('board').innerHTML=[...L].map((c,k)=>`<div class="band"><b class="c${c}">${c}</b><div>${Array.from({length:15},(_,i)=>{const n=k*15+i+1;return`<button data-n="${n}" aria-pressed="${set.has(n)}" class="${set.has(n)?'on c'+c+(nyss&&n===last?' ny':''):want.has(n)?'want':''}">${n}</button>`}).join('')}</div></div>`).join('');
-  $('near').innerHTML=!R.length?`<p>Ingen lott har nummer för ${NAMES[g-1]}s bingo än.</p><button class="pri" id="go">Lägg in en lott</button>`:[...win,...R.filter(x=>x.left.length).slice(0,5)].map(x=>`<div class="near ${x.left.length?x.left.length===1?'ett':'':'win'}"><div class="row"><b>${esc(x.t.name)}, rad ${x.i+1}</b><span>${x.left.length?x.left.length===1?'<b>NÄSTAN!</b> Väntar på '+let_(x.left[0])+x.left[0]:x.left.length+' kvar':'<b>BINGO!</b>'}${x.r.p?' · '+esc(x.r.p):''}</span></div>${nums(x.r,set)}</div>`).join('');
+  $('near').innerHTML=!R.length?`<p>Ingen lott har nummer för ${NAMES[g-1]}s bingo än.</p><button class="pri" id="go">Lägg in en lott</button>`:[...win,...R.filter(x=>x.left.length).slice(0,5)].map(x=>`<div class="near ${x.left.length?x.left.length===1?'ett':'':'win'}"><div class="row"><b>${esc(x.t.name)}, rad ${x.i+1}</b><span>${x.left.length?x.left.length===1?'<b>NÄSTAN!</b> Väntar på '+let_(x.left[0])+x.left[0]:x.left.length+' kvar':'<b>BINGO!</b>'}${x.r.p?' · '+esc(x.r.p):x.left.length?'':' · se vinsten på papperet'}</span></div>${nums(x.r,set)}</div>`).join('');
   if($('go'))$('go').onclick=()=>view('lott');
   const kulor=(d,m)=>`<div class="kulor">${d.map((n,i)=>`<i class="c${let_(n)}${m&&i===d.length-1?' sist':''}">${n}</i>`).join('')}</div>`;
   $('rad').innerHTML=D.length?`<p>Dragna i ${NAMES[g-1].toLowerCase()}s bingo, i ordning</p>${kulor(D,1)}`:'';
@@ -260,7 +262,14 @@ $('listen').onclick=async()=>{if(on)return stopL();if(!SR||!navigator.mediaDevic
 function issues(rs){const c={},bad=new Set();rs.forEach((r,i)=>r.n.forEach((n,k)=>{if(!n){bad.add(i+'-'+k);return}if(let_(n)!==L[k]||n>75)bad.add(i+'-'+k);(c[n]??=[]).push(i+'-'+k)}));for(const n in c)if(c[n].length>1)c[n].forEach(x=>bad.add(x));
   return{bad,miss:rs.length===15?Array.from({length:75},(_,i)=>i+1).filter(n=>!c[n]):[]}}
 const flag=rs=>{if(!rs.length)return'Inget inlagt för det här spelet.';const q=issues(rs);return q.bad.size?`<span class="flag">${q.bad.size} rutor att kontrollera.</span>${q.miss.length&&q.miss.length<16?' Nummer som saknas: '+q.miss.join(', '):''}`:`${rs.length} rader, inga konstigheter hittade.`};
-function renderLott(){if($('tix').contains(document.activeElement)&&document.activeElement.tagName==='INPUT')return;
+const kr=p=>/miljon/i.test(p)?1e6*(parseInt(p)||1):/\d\s*kr/i.test(p)?+(p.match(/\d[\d\s]*(?=\s*kr)/i)||['0'])[0].replace(/\D/g,''):0;
+const vunna=id=>{const o=[];for(let g=1;g<6;g++)for(const x of rows(g))if(!x.left.length&&(!id||x.t.id===id))o.push({...x,g});return o.sort((a,b)=>a.t.c-b.t.c||a.g-b.g)};
+const summa=w=>{const k=w.reduce((z,x)=>z+kr(x.r.p||''),0),a=w.map(x=>x.r.p||'').filter(p=>p&&!kr(p)),o=w.filter(x=>!x.r.p).length;return[k?(k+'').replace(/\B(?=(\d{3})+$)/g,' ')+' kr':'',...a,o?(o===1&&w.length===1?'se vinsten på papperet':o+' utan inläst vinst'):''].filter(Boolean).join(' + ')};
+function pricka(){const w=vunna();$('vinster').innerHTML=w.length?`<h2>Dina vinster: ${esc(summa(w))}</h2>${w.map(x=>`<p>✓ <b>${esc(x.t.name)}</b>, ${NAMES[x.g-1].toLowerCase()}s bingo, rad ${x.i+1}: <b>${esc(x.r.p||'se vinsten på papperet')}</b></p>`).join('')}`:'';
+  document.querySelectorAll('#tix .ticket').forEach(b=>{const id=b.dataset.t,g=tabs[id],D=new Set(draw(g)),v=vunna(id);b.querySelectorAll('.er').forEach(e=>{const c=[...e.querySelectorAll('[data-c]')];if(!c.length)return;let n=0;c.forEach(i=>{const h=D.has(+i.value);i.classList.toggle('hit',h);n+=h});e.classList.toggle('vann',n===5)});b.querySelectorAll('[data-tab]').forEach(t=>t.classList.toggle('vinst',v.some(x=>x.g===+t.dataset.tab)));
+    const f=b.querySelector('.fold span');f.querySelector('.vm')?.remove();if(v.length)f.insertAdjacentHTML('beforeend',`<i class="vm"> · ✓ ${v.length} bingo: ${esc(summa(v))}</i>`)})}
+function renderLott(){lottRita();pricka()}
+function lottRita(){if($('tix').contains(document.activeElement)&&document.activeElement.tagName==='INPUT')return;
   const T0=tix();if(oppen===undefined)oppen=T0.length===1?T0[0].id:null;$('tix').innerHTML=T0.map(t=>{const g=tabs[t.id]??=(S.g),rs=t.games[g]||[],inl=[1,2,3,4,5].filter(q=>t.games[q]?.length),kol=inl.reduce((z,q)=>z+issues(t.games[q]).bad.size,0),ups=t.id===oppen;
   const top=`<button class="fold" data-act="fold" aria-expanded="${ups}"><b>${esc(t.name)}</b><span>${inl.length} av 5 spel${kol?` · <i class="flag">${kol} att kolla</i>`:inl.length===5?' · klar':''}</span></button>`;if(!ups)return`<div class="ticket" data-t="${t.id}">${top}</div>`;
   const nx=rs.length?[1,2,3,4,5].find(q=>q>g&&!t.games[q]?.length)||[1,2,3,4,5].find(q=>!t.games[q]?.length):g,foto=(q,om)=>{const f=q>1?` från ${NAMES[q-1].toLowerCase().replace(/n$/,'n')}`:'';return om?'':`<label class="btn pri">Öppna kameran${f}<input type="file" accept="image/*" capture="environment" hidden class="more" data-g="${q}" aria-label="Fota lotten med kameran"></label><label class="btn">Välj bilder<input type="file" accept="image/*" multiple hidden class="more" data-g="${q}" aria-label="Välj bilder på lotten"></label>`};
@@ -272,7 +281,7 @@ const grid=(id,rs)=>{const b=issues(rs).bad;return rs.map((r,i)=>`<div class="er
 const cur=e=>{const b=e.target.closest('.ticket'),id=b.dataset.t,t=structuredClone(S.items[id]),g=tabs[id];return{b,id,t,g,rs:t.games[g]||[]}};
 $('tix').oninput=e=>{const x=e.target;if(x.type==='file')return;const{b,id,t,g,rs}=cur(e);
   if(x.classList.contains('nm'))t.name=x.value||'Lott';else if(x.dataset.p)rs[x.dataset.p].p=x.value;else{const[i,k]=x.dataset.c.split('-');rs[i].n[k]=parseInt(x.value)||0;if(x.value.length===2)[...b.querySelectorAll('[data-c]')][i*5+ +k+1]?.focus()}
-  save(id,t);const q=issues(rs).bad;b.querySelectorAll('[data-c]').forEach(c=>c.classList.toggle('bad',q.has(c.dataset.c)));b.querySelector('.fl').innerHTML=flag(rs);b.querySelector(`[data-tab="${g}"]`).classList.toggle('warn',rs.length>0&&q.size>0)};
+  save(id,t);const q=issues(rs).bad;b.querySelectorAll('[data-c]').forEach(c=>c.classList.toggle('bad',q.has(c.dataset.c)));b.querySelector('.fl').innerHTML=flag(rs);b.querySelector(`[data-tab="${g}"]`).classList.toggle('warn',rs.length>0&&q.size>0);pricka()};
 $('tix').onclick=e=>{const x=e.target.closest('button');if(!x)return;const{id,t,g,rs}=cur(e);
   if(x.dataset.act==='fold'){oppen=oppen===x.closest('.ticket').dataset.t?null:x.closest('.ticket').dataset.t;return renderLott()}
   if(x.dataset.tab){tabs[id]=+x.dataset.tab;return renderLott()}
@@ -326,7 +335,8 @@ async function scanCanvas(cv){const w=await engine();let T=await lasDubbelt(cv);
   for(let i=0;i<G.length;i++)for(let c=0;c<5;c++)if(!G[i].o[c]&&tries++<36){const gk=T.filter(t=>t.c===c).sort((p,q)=>Math.abs(p.Y-ys[i])-Math.abs(q.Y-ys[i])).slice(0,4),gr=R[i].slice().sort((p,q)=>Math.abs(p.c-c)-Math.abs(q.c-c)).slice(0,2),X=gk.length>1?gk.reduce((z,t)=>z+t.X-K*(t.Y-ys[i]),0)/gk.length:cx(c,ys[i]),Y=gr.length?gr.reduce((z,t)=>z+t.Y,0)/gr.length:ys[i],n=1+s*s,x=(X-s*Y)/n,y=(Y+s*X)/n,W=Math.min(B*.84,H0*3),h=Math.min(gap*.92,H0*1.9),z=90/h,q=document.createElement('canvas');q.width=W*z+40;q.height=130;const k=q.getContext('2d');k.fillStyle='#fff';k.fillRect(0,0,q.width,130);k.drawImage(cv,x-W/2,y-h/2,W,h,20,20,W*z,90);
     const saknas=new Set(Array.from({length:15},(_,z)=>c*15+z+1).filter(v=>!G.some(r=>r.o[c]===v)));
     const fick={};for(const p of['8','7','13','6']){await w.setParameters({tessedit_pageseg_mode:p});const t=(await w.recognize(q)).data.text.replace(/\D/g,''),v=+t;if(t.length<3&&saknas.has(v)&&(fick[v]=(fick[v]||0)+1)===2){if(Object.keys(fick).length===1){G[i].o[c]=v;G[i].k[c]=75}break}}}
-  infer();return G.map(r=>({n:r.o,p:''}))}
+  infer();const till=(X,Y)=>{const n=1+s*s;return cv.bak?cv.bak((X-s*Y)/n,(Y+s*X)/n):null};
+  return G.map((r,i)=>({n:r.o,p:'',l:cv.bak?[till(cx(0,ys[i]),ys[i]),till(cx(4,ys[i]),ys[i]),gap]:null}))}
 async function oppna(f){const u=URL.createObjectURL(f),im=new Image();im.src=u;try{await im.decode();
   // Rita upp hela fotot rättvänt en gång. Safari klipper annars fel i foton som mobilen lagrat vridna
   const s=Math.min(1,3400/Math.max(im.naturalWidth,im.naturalHeight)),c=document.createElement('canvas');c.width=Math.round(im.naturalWidth*s);c.height=Math.round(im.naturalHeight*s);const k=c.getContext('2d',{willReadFrequently:true});k.imageSmoothingQuality='high';k.drawImage(im,0,0,c.width,c.height);return c}finally{URL.revokeObjectURL(u)}}
@@ -361,16 +371,45 @@ async function lasRubrik(im,rutor){const w=await engine();for(const v of rutor){
 async function lasFoto(im,steg){const W=im.width,H=im.height,cv=utsnitt(im,0,0,W,H,2400),f=W/cv.width,S=shapes(cv);let best=null,nat=[];
   for(const[h,d]of heights(S.C,S.H)){const c=clean(S,h,d),n=hittaNat(await lasMontage(c));if(n.reduce((z,q)=>z+q.n,0)>nat.reduce((z,q)=>z+q.n,0)){nat=n;best=c}if(nat.length&&nat.reduce((z,q)=>z+q.n,0)>nat.length*55)break}
   const ut=[];for(const[i,g]of nat.entries()){steg?.(i+1,nat.length);const ram=(a,b)=>{const p=[[a,g.y0-g.H*1.5],[b,g.y0-g.H*1.5],[a,g.y1+g.H*1.5],[b,g.y1+g.H*1.5]].map(q=>best.bak(...q)),xs=p.map(q=>q[0]*f),ys=p.map(q=>q[1]*f),x=Math.max(0,Math.min(...xs)),y=Math.max(0,Math.min(...ys));return[x,y,Math.min(W,Math.max(...xs))-x,Math.min(H,Math.max(...ys))-y]};
-    const rs=await scanPhoto(utsnitt(im,...ram(g.x0-g.B*.75,g.x0+g.B*4.75),2000,4));if(!rs)continue;let farg='?';const bw=g.B,ph=(g.y1-g.y0)/14,rub=(a,b,c,d)=>{const p=[[a,c],[b,c],[a,d],[b,d]].map(q=>best.bak(...q)),xs=p.map(q=>q[0]*f),ys=p.map(q=>q[1]*f),x=Math.max(0,Math.min(...xs)),y=Math.max(0,Math.min(...ys));return[x,y,Math.min(W,Math.max(...xs))-x,Math.min(H,Math.max(...ys))-y]};const siffra=await lasRubrik(im,[rub(g.x0-bw*3.6,g.x0+bw*4.7,g.y0-ph*3.6,g.y0-ph*1.45),rub(g.x0-bw*3.7,g.x0-bw*.4,g.y0-ph*1.6,g.y0-ph*.35)]);const v=ram(g.x0-g.B*3.6,g.x0-g.B*.8);if(v[2]>20&&v[3]>20)farg=bandfarg(utsnitt(im,...v,500));ut.push({rs,farg,siffra,i:Math.round((g.x0-nat[0].x0)/(g.B*8.8))})}
-  if(!ut.length){const rs=await scanPhoto(utsnitt(im,0,0,W,H,2200));if(rs)ut.push({rs,farg:'?',siffra:0,i:0})}return ut}
+    const rr=ram(g.x0-g.B*.75,g.x0+g.B*4.75),uc=utsnitt(im,...rr,2000,4),rs=await scanPhoto(uc);if(!rs)continue;try{await lasVinster(im,rs,rr,rr[2]/uc.width)}catch(e){console.warn(e)}rs.forEach(q=>delete q.l);let farg='?';const bw=g.B,ph=(g.y1-g.y0)/14,rub=(a,b,c,d)=>{const p=[[a,c],[b,c],[a,d],[b,d]].map(q=>best.bak(...q)),xs=p.map(q=>q[0]*f),ys=p.map(q=>q[1]*f),x=Math.max(0,Math.min(...xs)),y=Math.max(0,Math.min(...ys));return[x,y,Math.min(W,Math.max(...xs))-x,Math.min(H,Math.max(...ys))-y]};const siffra=await lasRubrik(im,[rub(g.x0-bw*3.6,g.x0+bw*4.7,g.y0-ph*3.6,g.y0-ph*1.45),rub(g.x0-bw*3.7,g.x0-bw*.4,g.y0-ph*1.6,g.y0-ph*.35)]);const v=ram(g.x0-g.B*3.6,g.x0-g.B*.8);if(v[2]>20&&v[3]>20)farg=bandfarg(utsnitt(im,...v,500));ut.push({rs,farg,siffra,i:Math.round((g.x0-nat[0].x0)/(g.B*8.8))})}
+  if(!ut.length){const rs=await scanPhoto(utsnitt(im,0,0,W,H,2200));if(rs){rs.forEach(q=>delete q.l);ut.push({rs,farg:'?',siffra:0,i:0})}}return ut}
 // Vilket spel börjar fotot på? Bandens färger ska stämma; annars gäller det spel man tryckte på
 function startspel(ut,g){const F=' grgrs',sist=Math.max(...ut.map(u=>u.i)),p=s=>ut.reduce((z,u)=>z+(u.siffra&&u.siffra===s+u.i?.4:0)+(u.farg==='?'?0:F[s+u.i]===u.farg?1.5:-1.5),0)+(s===g?1.3:0);let b=0,bp=-99;for(let s=1;s+sist<=5;s++)if(p(s)>bp){bp=p(s);b=s}return b||1}
+// Vinsten står till vänster om varje nummerrad. Bara belopp och vinster som finns på lotterna godtas, och två läsningar ska vara överens
+const BELOPP=[50,60,100,250,500,1000,1500,2000,2500,3000,5000,7500,10000,15000,20000,25000,30000,35000,40000,50000,75000,100000,200000,250000,500000,1000000],V_LOG=[];
+function tolka(t){const u=t.toUpperCase().replace(/[|\[\]{}_~]/g,' ');if(/M[I1L]L[JI1]?[O0]N|(ILJ|LI[O0]|I[O0])N?.*KR[O0]N/.test(u))return'1 miljon kr';if(/V[O0]L[KX]S|[KX]SWA|WAGEN/.test(u)){const m=u.match(/(T-?CROSS|T-?ROC|TIGUAN|TAIGO|GOLF|POLO|ID\.?\s?[3457]|ID\.?\s?POLO|PASSAT|TAYRON)/);return'Volkswagen'+(m?' '+m[1].replace(/^T-?(CROSS|ROC)$/,(_,x)=>'T-'+x[0]+x.slice(1).toLowerCase()).replace(/^([GPT][A-Z]{3,})$/,x=>x[0]+x.slice(1).toLowerCase()).replace(/^ID\.?\s?/,'ID.'):'')}
+  if(/SKRAP|RAPL[O0]/.test(u))return'Skraplott';if(/B[I1L]NG[O0]L|NY\s*B|G[O0]L[O0]TT/.test(u))return'Ny Bingolott';
+  for(const m of u.matchAll(/([\dS][\d\sO.,]*?)\s*K[RP]/g)){const q=m[1].replace(/^S/,'5').replace(/O/g,'0').replace(/\D/g,''),v=+q;if(BELOPP.includes(v))return(v+'').replace(/\B(?=(\d{3})+$)/g,' ')+' kr'}return''}
+// Renodlar vinstens huvudrad: mörka tecken i rätt höjd, utan ramlinjer, färgband och grannrutor
+function vinstrad(im,P,ux,uy,rad){const u=Math.hypot(ux,uy),z=78/rad,V=4.75,vh=.6,up=.9,hy=.55,c=document.createElement('canvas'),W=c.width=Math.round((V-vh)*u*z),H=c.height=Math.round((up+hy)*rad*z),k=c.getContext('2d',{willReadFrequently:true});k.fillStyle='#fff';k.fillRect(0,0,W,H);k.translate(V*u*z,up*rad*z);k.scale(z,z);k.rotate(-Math.atan2(uy,ux));k.imageSmoothingQuality='high';k.drawImage(im,-P[0],-P[1]);k.setTransform(1,0,0,1,0,0);
+  const D=k.getImageData(0,0,W,H),d=D.data,N=W*H,g=new Uint8Array(N),b=new Uint8Array(N);for(let i=0;i<N;i++)g[i]=(d[i*4]*77+d[i*4+1]*150+d[i*4+2]*29)>>8;
+  const bg=[];for(let x0=0;x0<W;x0+=40){const h=[];for(let y=0;y<H;y+=2)for(let x=x0;x<Math.min(W,x0+60);x+=3)h.push(g[y*W+x]);h.sort((p,q)=>p-q);bg.push(h[Math.floor(h.length*.72)])}
+  for(let y=0;y<H;y++)for(let x=0;x<W;x++)if(g[y*W+x]<bg[Math.floor(x/40)]*.6)b[y*W+x]=1;
+  const lab=new Int32Array(N),st=new Int32Array(N),C=[];for(let i=0;i<N;i++)if(b[i]&&!lab[i]){let sp=0,n=0,x0=W,x1=0,y0=H,y1=0;const id=C.length+1;st[sp++]=i;lab[i]=id;while(sp){const p=st[--sp],x=p%W,y=(p-x)/W;n++;if(x<x0)x0=x;if(x>x1)x1=x;if(y<y0)y0=y;if(y>y1)y1=y;for(const q of[x?p-1:-1,x<W-1?p+1:-1,p-W,p+W])if(q>=0&&q<N&&b[q]&&!lab[q]){lab[q]=id;st[sp++]=q}}C.push({id,n,x0,x1,y0,y1,w:x1-x0+1,h:y1-y0+1})}
+  let T=C.filter(q=>q.h>14&&q.h<44&&q.w<q.h*2.6&&q.n>45&&q.y0>0&&q.y1<H-1&&(q.y0+q.y1)/2>22&&(q.y0+q.y1)/2<80);if(T.length<3)return null;
+  T.sort((p,q)=>p.x0-q.x0);let gr=[[T[0]]];for(const q of T.slice(1)){const l=gr[gr.length-1];if(q.x0-Math.max(...l.map(e=>e.x1))>30)gr.push([q]);else l.push(q)}T=gr.filter(l=>l.length>2).pop();if(!T)return null;const hm=Math.max(...T.map(q=>q.h));T=T.filter(q=>q.h>Math.min(hm,34)*.56);
+  const my=med(T.map(q=>(q.y0+q.y1)/2));T=T.filter(q=>Math.abs((q.y0+q.y1)/2-my)<16);if(T.length<3||T[0].x0<2)return null;const x0=T[0].x0,x1=Math.max(...T.map(q=>q.x1)),y0=Math.min(...T.map(q=>q.y0)),y1=Math.max(...T.map(q=>q.y1));
+  // skräp strax till vänster betyder att en siffra kan saknas
+  if(C.some(q=>!T.includes(q)&&q.h>11&&q.h<44&&q.w>4&&q.w<60&&q.x1<x0+4&&q.x1>x0-24&&(q.y0+q.y1)/2>y0-8&&(q.y0+q.y1)/2<y1+4&&q.n>60&&q.w<q.h*1.3))return null;
+  const ids=new Set(T.map(q=>q.id)),mask=new Uint8Array(N);for(let i=0;i<N;i++)if(ids.has(lab[i]))for(let y=-1;y<2;y++)for(let x=-1;x<2;x++){const q=i+y*W+x;if(q>=0&&q<N)mask[q]=1}
+  for(let i=0;i<N;i++){const v=mask[i]?Math.min(255,g[i]*255/bg[Math.floor((i%W)/40)]):255;d[i*4]=d[i*4+1]=d[i*4+2]=v;d[i*4+3]=255}k.putImageData(D,0,0);return{c,x0,y0,w:x1-x0+1,h:y1-y0+1}}
+async function lasVinster(im,rs,rr,f){const w=await engine(),R=[];if(rs.filter(q=>q.l).length<2)return;
+  rs.forEach((r,i)=>{if(!r.l)return;const pt=a=>a.map((v,k)=>v*f+rr[k]),P=pt(r.l[0]),Q=pt(r.l[1]),N=pt((rs[i+1]?.l||rs[i-1].l)[0]),v=vinstrad(im,P,(Q[0]-P[0])/4,(Q[1]-P[1])/4,Math.hypot(N[0]-P[0],N[1]-P[1]));if(v)R.push({r,i,v,s:[]})});if(!R.length)return;
+  const las=async(L,z,rh,psm)=>{const m=document.createElement('canvas');m.width=Math.ceil(Math.max(...L.map(q=>q.v.w))*z)+60;m.height=L.length*rh+30;const k=m.getContext('2d');k.fillStyle='#fff';k.fillRect(0,0,m.width,m.height);k.imageSmoothingQuality='high';L.forEach((q,n)=>{const v=q.v;k.drawImage(v.c,v.x0-1,v.y0-1,v.w+2,v.h+2,30,15+n*rh+(rh-v.h*z)/2,(v.w+2)*z,(v.h+2)*z)});
+    await w.setParameters({tessedit_char_whitelist:'',tessedit_pageseg_mode:psm,user_defined_dpi:'200'});const{data}=await w.recognize(m,{},{blocks:true,text:true}),o=L.map(()=>'');for(const b of data.blocks||[])for(const p of b.paragraphs)for(const l of p.lines){const n=Math.floor(((l.bbox.y0+l.bbox.y1)/2-15)/rh);if(o[n]!==undefined)o[n]+=' '+l.text}L.forEach((q,n)=>{const v=tolka(o[n]);V_LOG.push([q.i,z,psm,o[n].trim(),v]);if(v)q.s.push(v)})};
+  const enig=q=>{const m={};for(const v of q.s){const n=v.replace(/^(Volkswagen).*/,'$1');(m[n]??=[]).push(v)}const a=Object.values(m).sort((x,y)=>y.length-x.length);return a[0]?.length>1&&(!a[1]||a[0].length>a[1].length+1)?a[0].sort((x,y)=>y.length-x.length)[0]:''};
+  await las(R,1.1,64,'6');await las(R,1.5,86,'6');for(const q of R)for(const z of[1,1.35,1.8]){if(enig(q))break;await las([q],z,90,'7')}
+  for(const q of R)q.r.p=enig(q)}
 let scanning=false;
-async function scan(files,id,g){if(scanning||!files.length)return;scanning=true;const m=t=>$('msg').textContent=t,klara=[];let bad=0;
+async function scan(files,id,g){if(scanning||!files.length)return;scanning=true;const m=t=>$('msg').textContent=t,klara=[];let bad=0,fanns=0;
   try{for(const[i,f]of files.entries()){const nr=files.length>1?`Foto ${i+1} av ${files.length}: `:'';m(nr+'letar efter bingospel …');let ut=[];try{ut=await lasFoto(await oppna(f),(a,b)=>m(`${nr}läser spel ${a} av ${b} …`))}catch(e){console.warn(e);if(!tw)throw e}
-      if(!ut.length){bad++;continue}const t=structuredClone(S.items[id]);if(t.del)return;const s0=startspel(ut,Math.min(g,5));let sist=s0;for(const u of ut){const q=s0+u.i;if(q<=5){t.games[q]=u.rs;klara.push(q);sist=q}}save(id,t);tabs[id]=s0;g=sist+1;oppen=id;document.activeElement?.blur?.();renderLott();ring(true)}
-    const u=[...new Set(klara)].sort();m(u.length?`Klart! Läste spel ${u.join(', ')}. Jämför med papperet.${bad?` ${bad} foto gick inte att läsa.`:''}`:'Hittade inget rutnät i fotot. Fota närmare och rakare, eller välj 15 tomma rader och fyll i.')}
-  catch{m('Avläsningen kunde inte starta. Kontrollera nätet och försök igen, eller fyll i för hand.')}finally{scanning=false}}
+      if(!ut.length){bad++;continue}if(S.items[id].del)return;
+      // Fotas en lott som redan finns: hitta den på numren, behåll det som rättats för hand och fyll bara i det som saknas
+      const lika=(a,b)=>a?.length===b.length?a.reduce((z,r,y)=>z+r.n.filter((n,k)=>n&&n===b[y].n[k]).length,0):0;let ny=id,s0=0,bast=39;for(const x of tix())for(const u of ut)for(let q=1;q<6;q++){const n=lika(x.games[q],u.rs);if(n>bast&&q-u.i>0){bast=n;ny=x.id;s0=q-u.i}}
+      if(ny!==id){fanns=1;const f=S.items[id];if(!Object.values(f.games).some(x=>x.length))save(id,{...f,del:1,games:{}});id=ny}const t=structuredClone(S.items[id]);
+      s0||=startspel(ut,Math.min(g,5));let sist=s0;for(const u of ut){const q=s0+u.i;if(q<=5){const f=t.games[q];t.games[q]=lika(f,u.rs)>39?f.map((r,y)=>({n:r.n.map((n,k)=>n||u.rs[y].n[k]),p:r.p||u.rs[y].p})):u.rs;klara.push(q);sist=q}}save(id,t);tabs[id]=s0;g=sist+1;oppen=id;document.activeElement?.blur?.();renderLott();ring(true)}
+    const u=[...new Set(klara)].sort();m(u.length?`Klart! Läste spel ${u.join(', ')}. ${fanns?S.items[id].name+' fanns redan och är uppdaterad. ':''}${(()=>{const n=u.reduce((z,q)=>z+(S.items[id].games[q]||[]).filter(r=>!r.p).length,0);return n?n+(n===1?' vinst':' vinster')+' gick inte att läsa. ':''})()}Jämför med papperet.${bad?` ${bad} foto gick inte att läsa.`:''}`:'Hittade inget rutnät i fotot. Fota närmare och rakare, eller välj 15 tomma rader och fyll i.')}
+  catch{m('Avläsningen kunde inte starta. Kontrollera nätet och försök igen, eller fyll i för hand.')}finally{scanning=false;const s=$('msg').textContent;setTimeout(()=>{if(!scanning&&$('msg').textContent===s)$('msg').textContent=''},12000)}}
 
 function view(v){S.view=v;local();$('play').hidden=v!=='play';$('lott').hidden=v!=='lott';$('vPlay').setAttribute('aria-pressed',v==='play');$('vLott').setAttribute('aria-pressed',v==='lott');render();scrollTo(0,0)}
 const guide=v=>{$('guide').hidden=!v;document.body.style.overflow=v?'hidden':'';if(v)$('guide').scrollTop=0;else{try{localStorage.setItem('bingoguide','1')}catch{}$('hjalp').focus({preventScroll:true})}};
@@ -384,6 +423,6 @@ view(S.view);ring(true);
 let n=0;const tick=()=>{n++;kollaTid();if(on&&live&&Date.now()-liveT>1500){eat(live);live=''}if(on&&n%20===0)op('puls');if(on&&n%10===0)auto();if(queue.length&&n%4===0){err='';flush()}if((!document.hidden||kod)&&n%4===0)poll()};
 try{new Worker(URL.createObjectURL(new Blob(['setInterval(()=>postMessage(0),500)']))).onmessage=tick}catch{setInterval(tick,500)}
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)poll()});if(kod)for(const i of['host','undo','clr'])$(i).hidden=false;poll();if(kod){$('bm').href='javascript:'+encodeURIComponent(`window.BINGOKOD="${kod}";var s=document.createElement('script');s.src='https://vlassl.github.io/bingokollen/lasare.js?'+Date.now();document.head.append(s);void 0`);$('bm').onclick=e=>{e.preventDefault();say('Dra knappen till bokmärkesraden i stället för att klicka på den här.')}}
-window.__t={T_RUB,lasTal,lasMontage,utsnitt,shapes,heights,clean,med,parse,eat,lasFoto,oppna,hittaNat,startspel,get live(){return S.live}};
+window.__t={T_RUB,V_LOG,tolka,lasTal,lasMontage,utsnitt,shapes,heights,clean,med,parse,eat,lasFoto,oppna,hittaNat,startspel,get live(){return S.live}};
 }
 </script></body></html>
