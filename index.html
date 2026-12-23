@@ -71,8 +71,9 @@ details{border-top:1px solid var(--line)}summary{padding:12px 0;cursor:pointer;f
 .flag{color:var(--bad);font-weight:600}
 </style>
 <section id="lott" hidden>
-<div class="kort"><h2>Mina lotter</h2>
-<p>Lägg in en lott och fota <b>ett bingospel i taget</b>. Hela rutnätet ska synas, rakt ovanifrån och i bra ljus. Fotona läses av i din mobil och skickas inte någonstans.</p>
+<div class="kort"><div class="row" style="justify-content:space-between;flex-wrap:nowrap"><h2>Mina lotter</h2><button id="tips" aria-label="Så fotar du" aria-expanded="false" aria-controls="tipstext">?</button></div>
+<p>Lägg in en lott och fota <b>ett bingospel i taget</b>.</p>
+<p id="tipstext" hidden>Hela rutnätet ska synas, rakt ovanifrån och i bra ljus. Fotona läses av i din mobil och skickas inte någonstans.</p>
 <div class="row"><button class="pri" id="man">Ny lott</button></div>
 </div><p id="msg" role="status"></p>
 <div id="tix"></div>
@@ -121,6 +122,7 @@ button:active,.btn:active{transform:translateY(4px);box-shadow:0 0 0 #0000}
 .pri,.tabs button[aria-pressed=true]{background:linear-gradient(#ffe166,#ffb800);color:#5a0614;box-shadow:0 4px 0 #b97700,0 6px 12px #0003}
 header button,header button[aria-pressed=true]{color:#fff;background:linear-gradient(#e8345a,#b5122f);box-shadow:0 4px 0 #6d0819}header button[aria-pressed=true]{background:linear-gradient(#ffe166,#ffb800);color:#5a0614;box-shadow:0 4px 0 #b97700}
 #games button{border-radius:16px}#games small{font-family:"JetBrains Mono",monospace;font-weight:600}
+#tips{flex:none;width:46px;height:46px;min-height:0;padding:0;border-radius:50%;font-size:26px;background:linear-gradient(#4aa3ff,#1769c2);color:#fff;box-shadow:0 4px 0 #0d437f}#tipstext{background:#e6f1ff;color:#0d2f5a;border-radius:14px;padding:12px 14px}
 #hjalp{background:linear-gradient(#4aa3ff,#1769c2);color:#fff;box-shadow:0 4px 0 #0d437f}
 .band{grid-template-columns:34px minmax(0,1fr)}.band>b{border-radius:12px;font:800 24px Fraunces,serif;text-shadow:0 2px 0 #0004;box-shadow:inset 0 -5px 0 #0003}
 .band button{font:800 16px "JetBrains Mono",monospace;aspect-ratio:1;min-height:0;width:100%;max-width:58px;justify-self:center;border-radius:50%;background:radial-gradient(circle at 34% 28%,#fff 0 22%,#ffe9ee 60%,#f3c6d0);color:#5a2a35;box-shadow:0 2px 0 #dda9b5}
@@ -315,6 +317,7 @@ async function scan(files,id,g){if(scanning||!files.length)return;scanning=true;
 
 function view(v){S.view=v;local();$('play').hidden=v!=='play';$('lott').hidden=v!=='lott';$('vPlay').setAttribute('aria-pressed',v==='play');$('vLott').setAttribute('aria-pressed',v==='lott');render();scrollTo(0,0)}
 const guide=v=>{$('guide').hidden=!v;document.body.style.overflow=v?'hidden':'';if(v)$('guide').scrollTop=0;else{try{localStorage.setItem('bingoguide','1')}catch{}$('hjalp').focus({preventScroll:true})}};
+$('tips').onclick=()=>{const v=$('tipstext').hidden;$('tipstext').hidden=!v;$('tips').setAttribute('aria-expanded',v)};
 $('hjalp').onclick=()=>guide(true);$('gok').onclick=()=>guide(false);addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('guide').hidden)guide(false)});
 let sett=null;try{sett=localStorage.getItem('bingoguide')}catch{}if(!sett&&!kod)guide(true);
 $('vPlay').onclick=()=>view('play');$('vLott').onclick=()=>view('lott');
