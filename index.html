@@ -50,7 +50,7 @@ details{border-top:1px solid var(--line)}summary{padding:12px 0;cursor:pointer;f
 <div class="kort"><div id="now" aria-live="polite"></div>
 <div id="board"></div>
 <p id="link" class="mut" role="status">Ansluter …</p>
-<div class="row"><button id="snd" class="pri">Slå på ljud och testa larmet</button><button id="undo" hidden>Ångra senaste</button></div>
+<div class="row"><button id="snd" class="pri">Slå på ljud och testa larmet</button><button id="hor">Hör Hesa Fredrik</button><button id="undo" hidden>Ångra senaste</button></div>
 <p class="mut">Håll sidan öppen och ljudet på under sändningen. Larmet kommer inte om mobilen är låst.</p>
 <div id="host" class="ticket" hidden><b>Värdläge</b><p>Du styr dragningen för alla. Numren hämtas ur tv-bilden av Bingoläsaren, eller trycks in på tavlan.</p>
 <p><b>Starta Bingoläsaren i Chrome på datorn:</b> dra knappen nedan till bokmärkesraden. Öppna sändningen på TV4 Play, klicka på bokmärket och låt fliken vara framme.</p>
@@ -102,10 +102,12 @@ details{border-top:1px solid var(--line)}summary{padding:12px 0;cursor:pointer;f
 <li>Tryck på <b>Slå på ljud och testa larmet</b> under Spela.</li></ol>
 <h3>Under sändningen</h3><ol>
 <li>Låt sidan ligga framme. Larmet kommer inte om mobilen är låst eller om du byter app.</li>
+<li>Hesa Fredrik tutar ungefär en minut före varje bingospel.</li>
 <li>Under <b>Närmast bingo</b> ser du vilka nummer du väntar på.</li>
 <li>Vid larm: kontrollera raden mot papperslotten.</li></ol>
 <p class="mut">Numren följer TV4 Play och kan komma lite senare än på vanlig tv.</p>
 <button class="pri" id="gok">Då kör vi</button></div></div>
+<button id="hesa" hidden aria-live="assertive"></button>
 <div id="alarm" role="alertdialog" aria-label="Bingo" hidden></div>
 <style>
 body{background:#8f0c24;color:var(--ink)}
@@ -124,6 +126,8 @@ header button,header button[aria-pressed=true]{color:#fff;background:linear-grad
 h1{position:relative;max-width:430px;margin-right:auto}@media(max-width:620px){h1{margin:auto}}
 header #salte,header #salte:active{position:absolute;left:0;top:0;width:36%;height:100%;min-height:0;flex:none;padding:0;background:none;box-shadow:none;border-radius:50%;transform:none}
 #bubbla:not([hidden]){display:grid;place-items:center;min-height:74%}#bubbla{position:absolute;left:35%;right:0;top:12%;z-index:4;background:#fff;color:#2a0c15;border-radius:20px;padding:14px 16px;font:800 clamp(18px,5.4vw,23px)/1.2 Fraunces,Georgia,serif;text-align:center;box-shadow:0 5px 0 #6d0819,0 10px 18px #0005;transform-origin:0 70%;animation:bubb .45s cubic-bezier(.2,1.7,.4,1)}#bubbla::before{content:"";position:absolute;left:-15px;bottom:16px;border:9px solid #0000;border-right:18px solid #fff;border-left:0}@keyframes bubb{0%{transform:scale(0) rotate(-18deg)}}
+#hesa:not([hidden]){position:fixed;left:10px;right:10px;bottom:calc(14px + env(safe-area-inset-bottom));z-index:7;max-width:560px;margin:auto;display:flex;gap:6px;align-items:flex-end;justify-content:flex-start;text-align:left;padding:14px 16px 0 4px;border:5px solid #ffd02e;border-radius:24px;background:linear-gradient(#e8345a,#b5122f);color:#fff;box-shadow:0 8px 0 #6d0819,0 16px 40px #000a;animation:hesa .22s linear infinite alternate;overflow:hidden}
+#hesa img{width:112px;height:auto;flex:none;transform:scaleX(-1)}#hesa span{padding-bottom:16px;font-size:22px;line-height:1.15}#hesa b{display:block;color:#ffd02e;font-size:28px}@keyframes hesa{from{transform:rotate(-.7deg)}to{transform:rotate(.7deg)}}
 #hjalp{background:linear-gradient(#4aa3ff,#1769c2);color:#fff;box-shadow:0 4px 0 #0d437f}
 .band{grid-template-columns:34px minmax(0,1fr)}.band>b{border-radius:12px;font:800 24px Fraunces,serif;text-shadow:0 2px 0 #0004;box-shadow:inset 0 -5px 0 #0003}
 .band button{font:800 16px "JetBrains Mono",monospace;aspect-ratio:1;min-height:0;width:100%;max-width:58px;justify-self:center;border-radius:50%;background:radial-gradient(circle at 34% 28%,#fff 0 22%,#ffe9ee 60%,#f3c6d0);color:#5a2a35;box-shadow:0 2px 0 #dda9b5}
@@ -172,6 +176,15 @@ async function flush(){if(sending||!queue.length)return;sending=true;const q=que
 const op=(...a)=>{queue.push(a);flush()};
 function status(){const p=S.live?.puls?Date.now()-new Date(S.live.puls):1e12,ok=Date.now()-lastOk<12000;$('link').innerHTML=ok?(p<60000?'<b>Lyssnaren är igång.</b> Numren kommer automatiskt.':'Uppkopplad. Väntar på dragningen.'):lastOk||err?'<span class="flag">Ingen kontakt med dragningen just nu. Försöker igen.</span>':'Ansluter …'}
 
+// Hesa Fredrik: hes tuta en minut före varje bingospel (tre korta svep, avsiktligt olikt det riktiga larmet)
+function tuta(){if(!ac)return;const t0=ac.currentTime+.05,L=6.6,o=ac.createOscillator(),o2=ac.createOscillator(),f=ac.createBiquadFilter(),g=ac.createGain(),h=ac.createGain(),n=ac.createBufferSource(),nf=ac.createBiquadFilter(),b=ac.createBuffer(1,ac.sampleRate,ac.sampleRate),d=b.getChannelData(0);
+  for(let i=0,v=0;i<d.length;i++){v=v*.985+(Math.random()*2-1)*.13;d[i]=v}n.buffer=b;n.loop=true;nf.type='lowpass';nf.frequency.value=70;const ng=ac.createGain();ng.gain.value=1.5;
+  o.type='sawtooth';o2.type='square';f.type='bandpass';f.frequency.value=900;f.Q.value=.7;h.gain.value=.55;g.gain.setValueAtTime(.0001,t0);
+  for(let k=0;k<3;k++){const t=t0+k*2.2;for(const[q,m]of[[o,1],[o2,1.012]]){q.frequency.setValueAtTime(170*m,t);q.frequency.exponentialRampToValueAtTime(430*m,t+.7);q.frequency.setValueAtTime(430*m,t+1.35);q.frequency.exponentialRampToValueAtTime(150*m,t+2)}g.gain.exponentialRampToValueAtTime(.27,t+.25);g.gain.setValueAtTime(.27,t+1.5);g.gain.exponentialRampToValueAtTime(.0001,t+2.1)}
+  o.connect(f);o2.connect(f);f.connect(h);n.connect(nf).connect(ng).connect(h.gain);h.connect(g).connect(ac.destination);for(const q of[o,o2,n]){q.start(t0);q.stop(t0+L)}}
+let ht;function hesa(g){const e=$('hesa');e.innerHTML=`<img alt="" src="${document.querySelector('#logga image').getAttribute('href')}"><span><b>Tuuuut!</b>${NAMES[g-1]}s bingo om ungefär en minut. Fram med lotterna!</span>`;e.hidden=false;tuta();try{navigator.vibrate?.([600,200,600,200,600])}catch{}clearTimeout(ht);ht=setTimeout(()=>e.hidden=true,20000)}
+$('hesa').onclick=()=>$('hesa').hidden=true;$('hor').onclick=()=>{audio();hesa(S.g)};
+const tutat=new Set();function kollaTid(){const d=new Date();if(d.getFullYear()!==2026||d.getMonth()!==11||d.getDate()!==23)return;const nu=d.getHours()*3600+d.getMinutes()*60+d.getSeconds();TIMES.forEach((t,i)=>{const[h,m]=t.split('.').map(Number),kvar=h*3600+m*60-nu;if(kvar<=60&&kvar>15&&!tutat.has(i)){tutat.add(i);if(!draw(i+1).length&&$('alarm').hidden)hesa(i+1)}})}
 // Konfetti
 let bitar=[],kv=0;const lugn=matchMedia('(prefers-reduced-motion:reduce)');
 function konf(n,x=innerWidth/2,y=innerHeight*.35){if(lugn.matches||document.hidden)return;const F=['#ffd02e','#1769c2','#1c7f4b','#6b3fa0','#ff5a1f','#fff','#e3183f'];for(let i=0;i<n&&bitar.length<420;i++){const a=Math.random()*6.283,v=3+Math.random()*(n>60?13:7);bitar.push({x,y,u:Math.cos(a)*v,w:Math.sin(a)*v-5,r:Math.random()*6,q:(Math.random()-.5)*.4,s:6+Math.random()*8,f:F[i%F.length],o:i%3===0,l:90+Math.random()*60})}if(!kv)kv=requestAnimationFrame(rita)}
@@ -325,7 +338,7 @@ $('vPlay').onclick=()=>view('play');$('vLott').onclick=()=>view('lott');
 function render(){renderPlay();renderLott()}
 const awake=async()=>{try{await navigator.wakeLock?.request('screen')}catch{}};addEventListener('pointerdown',awake);document.addEventListener('visibilitychange',()=>{if(!document.hidden)awake()});
 view(S.view);ring(true);
-let n=0;const tick=()=>{n++;if(on&&live&&Date.now()-liveT>1500){eat(live);live=''}if(on&&n%20===0)op('puls');if(on&&n%10===0)auto();if(queue.length&&n%4===0){err='';flush()}if((!document.hidden||kod)&&n%4===0)poll()};
+let n=0;const tick=()=>{n++;kollaTid();if(on&&live&&Date.now()-liveT>1500){eat(live);live=''}if(on&&n%20===0)op('puls');if(on&&n%10===0)auto();if(queue.length&&n%4===0){err='';flush()}if((!document.hidden||kod)&&n%4===0)poll()};
 try{new Worker(URL.createObjectURL(new Blob(['setInterval(()=>postMessage(0),500)']))).onmessage=tick}catch{setInterval(tick,500)}
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)poll()});if(kod)for(const i of['host','undo','clr'])$(i).hidden=false;poll();if(kod){$('bm').href='javascript:'+encodeURIComponent(`window.BINGOKOD="${kod}";var s=document.createElement('script');s.src='https://vlassl.github.io/bingokollen/lasare.js?'+Date.now();document.head.append(s);void 0`);$('bm').onclick=e=>{e.preventDefault();say('Dra knappen till bokmärkesraden i stället för att klicka på den här.')}}
 window.__t={parse,eat,scanPhoto,toCanvas,shapes,heights,clean,get live(){return S.live}};
