@@ -288,14 +288,16 @@ async function lasTal(cv){const w=await engine();await w.setParameters({tessedit
   for(const b of data.blocks||[])for(const p of b.paragraphs)for(const l of p.lines)for(const q of l.words){const t=q.text.trim(),v=+t;if(/^\d{1,2}$/.test(t)&&v>=1&&v<=75){const o=q.bbox;T.push({v,c:Math.floor((v-1)/15),x:(o.x0+o.x1)/2,y:(o.y0+o.y1)/2,h:o.y1-o.y0,k:q.confidence})}}
   return T}
 // Klipper ut varje fristående tal, ställer upp dem på snygga rader och läser alla i ett svep
-async function lasMontage(cv){const w=await engine(),B=cv.boxar||[];if(B.length<12)return lasTal(cv);const T=[],KOL=12,SL=130,RH=84,PER=17*KOL;
+// Två läsningar med olika storlek och uppställning. Är de oense räknas talet som osäkert
+async function lasDubbelt(cv){const a=await lasMontage(cv);if((cv.boxar||[]).length<12)return a;const b=await lasMontage(cv,34,9,112,66),m=new Map(b.map(t=>[t.x+'|'+t.y,t]));for(const t of a){const u=m.get(t.x+'|'+t.y);t.k=!u?72:u.v===t.v?95:20;m.delete(t.x+'|'+t.y)}for(const t of m.values()){t.k=71;a.push(t)}return a}
+async function lasMontage(cv,ST=44,KOL=12,SL=130,RH=84){const w=await engine(),B=cv.boxar||[];if(B.length<12)return lasTal(cv);const T=[],PER=17*KOL;
   for(let o=0;o<B.length;o+=PER){const del=B.slice(o,o+PER),m=document.createElement('canvas');m.width=KOL*SL+40;m.height=Math.ceil(del.length/KOL)*RH+40;const k=m.getContext('2d');k.fillStyle='#fff';k.fillRect(0,0,m.width,m.height);k.imageSmoothingQuality='high';
-    del.forEach((b,i)=>{const z=44/b.h,x=20+(i%KOL)*SL+SL/2,y=20+Math.floor(i/KOL)*RH+RH/2,p=b.h*.1;k.drawImage(cv,b.x-b.w/2-p,b.y-b.h/2-p,b.w+2*p,b.h+2*p,x-(b.w/2+p)*z,y-(b.h/2+p)*z,(b.w+2*p)*z,(b.h+2*p)*z)});
+    del.forEach((b,i)=>{const z=ST/b.h,x=20+(i%KOL)*SL+SL/2,y=20+Math.floor(i/KOL)*RH+RH/2,p=b.h*.1;k.drawImage(cv,b.x-b.w/2-p,b.y-b.h/2-p,b.w+2*p,b.h+2*p,x-(b.w/2+p)*z,y-(b.h/2+p)*z,(b.w+2*p)*z,(b.h+2*p)*z)});
     await w.setParameters({tessedit_char_whitelist:'0123456789',tessedit_pageseg_mode:'6',user_defined_dpi:'200'});const{data}=await w.recognize(m,{},{blocks:true,text:false});
     const ruta={};for(const b of data.blocks||[])for(const p of b.paragraphs)for(const l of p.lines)for(const q of l.words)for(const y of q.symbols||[]){if(!/^\d$/.test(y.text))continue;const c=y.bbox,i=Math.floor(((c.y0+c.y1)/2-20)/RH)*KOL+Math.floor(((c.x0+c.x1)/2-20)/SL);(ruta[i]??=[]).push({d:y.text,x:c.x0,k:y.confidence})}
     for(const i in ruta){const z=del[i],a=ruta[i].sort((p,q)=>p.x-q.x),v=+a.map(p=>p.d).join('');if(z&&a.length<3&&v>=1&&v<=75&&(a.length===2||z.w<z.h*.95))T.push({v,c:Math.floor((v-1)/15),x:z.x,y:z.y,h:z.h,k:Math.min(...a.map(p=>p.k))})}}
   return T}
-async function scanCanvas(cv){const w=await engine();let T=await lasMontage(cv);
+async function scanCanvas(cv){const w=await engine();let T=await lasDubbelt(cv);
   if(T.length<12)return null;const H0=med(T.map(t=>t.h));T=T.filter(t=>t.h>H0*.6&&t.h<H0*1.6);
   // lutning ur grannpar på samma rad
   const sl=[];for(const a of T)for(const b of T)if(b.c===a.c+1){const dx=b.x-a.x,dy=b.y-a.y;if(dx>H0&&Math.abs(dy)<dx*.3&&Math.abs(dy)<H0*1.2)sl.push(dy/dx)}
@@ -312,14 +314,12 @@ async function scanCanvas(cv){const w=await engine();let T=await lasMontage(cv);
   const G=R.map(r=>{const o=[0,0,0,0,0],k=[0,0,0,0,0];for(const t of r)if(t.k>=k[t.c]){o[t.c]=t.v;k[t.c]=t.k}return{o,k}});
   const dedupe=()=>{const m={};G.forEach((r,i)=>r.o.forEach((v,c)=>{if(!v)return;const p=m[v];if(p===undefined)m[v]=i;else{const lo=G[p].k[c]<r.k[c]?p:i;G[lo].o[c]=0;m[v]=lo===p?i:p}}))};
   const infer=()=>{if(G.length!==15)return;for(let c=0;c<5;c++){const em=G.map((r,i)=>r.o[c]?-1:i).filter(i=>i>=0),have=new Set(G.map(r=>r.o[c]));if(em.length===1)for(let v=c*15+1;v<=c*15+15;v++)if(!have.has(v)){G[em[0]].o[c]=v;G[em[0]].k[c]=50}}};
-  dedupe();
+  dedupe();for(const r of G)r.o.forEach((v,c)=>{if(v&&r.k[c]<70)r.o[c]=0});
   // andra försöket: läs varje tom ruta för sig, uppförstorad
   await w.setParameters({tessedit_pageseg_mode:'8'});let tries=0;
-  for(let i=0;i<G.length;i++)for(let c=0;c<5;c++)if(!G[i].o[c]&&tries++<30){const gk=T.filter(t=>t.c===c).sort((p,q)=>Math.abs(p.Y-ys[i])-Math.abs(q.Y-ys[i])).slice(0,4),gr=R[i].slice().sort((p,q)=>Math.abs(p.c-c)-Math.abs(q.c-c)).slice(0,2),X=gk.length>1?gk.reduce((z,t)=>z+t.X-K*(t.Y-ys[i]),0)/gk.length:cx(c,ys[i]),Y=gr.length?gr.reduce((z,t)=>z+t.Y,0)/gr.length:ys[i],n=1+s*s,x=(X-s*Y)/n,y=(Y+s*X)/n,W=Math.min(B*.84,H0*3),h=Math.min(gap*.92,H0*1.9),z=90/h,q=document.createElement('canvas');q.width=W*z+40;q.height=130;const k=q.getContext('2d');k.fillStyle='#fff';k.fillRect(0,0,q.width,130);k.drawImage(cv,x-W/2,y-h/2,W,h,20,20,W*z,90);
+  for(let i=0;i<G.length;i++)for(let c=0;c<5;c++)if(!G[i].o[c]&&tries++<36){const gk=T.filter(t=>t.c===c).sort((p,q)=>Math.abs(p.Y-ys[i])-Math.abs(q.Y-ys[i])).slice(0,4),gr=R[i].slice().sort((p,q)=>Math.abs(p.c-c)-Math.abs(q.c-c)).slice(0,2),X=gk.length>1?gk.reduce((z,t)=>z+t.X-K*(t.Y-ys[i]),0)/gk.length:cx(c,ys[i]),Y=gr.length?gr.reduce((z,t)=>z+t.Y,0)/gr.length:ys[i],n=1+s*s,x=(X-s*Y)/n,y=(Y+s*X)/n,W=Math.min(B*.84,H0*3),h=Math.min(gap*.92,H0*1.9),z=90/h,q=document.createElement('canvas');q.width=W*z+40;q.height=130;const k=q.getContext('2d');k.fillStyle='#fff';k.fillRect(0,0,q.width,130);k.drawImage(cv,x-W/2,y-h/2,W,h,20,20,W*z,90);
     const saknas=new Set(Array.from({length:15},(_,z)=>c*15+z+1).filter(v=>!G.some(r=>r.o[c]===v)));
-    for(const p of['8','7','13']){await w.setParameters({tessedit_pageseg_mode:p});const t=(await w.recognize(q)).data.text.replace(/\D/g,'');T_RUB.push(i+'/'+c+':'+t);const v=+t;if(t.length<3&&saknas.has(v)){G[i].o[c]=v;G[i].k[c]=40;break}
-      // en siffra räcker om bara ett av kolumnens saknade nummer passar
-      const m=[...saknas].filter(v=>t.length>1&&String(v).length===2&&t.includes(String(v)));if(m.length===1){G[i].o[c]=m[0];G[i].k[c]=30;break}}}
+    const fick={};for(const p of['8','7','13','6']){await w.setParameters({tessedit_pageseg_mode:p});const t=(await w.recognize(q)).data.text.replace(/\D/g,''),v=+t;if(t.length<3&&saknas.has(v)&&(fick[v]=(fick[v]||0)+1)===2){if(Object.keys(fick).length===1){G[i].o[c]=v;G[i].k[c]=75}break}}}
   infer();return G.map(r=>({n:r.o,p:''}))}
 async function oppna(f){const u=URL.createObjectURL(f),im=new Image();im.src=u;try{await im.decode();
   // Rita upp hela fotot rättvänt en gång. Safari klipper annars fel i foton som mobilen lagrat vridna
@@ -348,7 +348,7 @@ function hittaNat(T){if(T.length<12)return[];const H=med(T.map(t=>t.h));T=T.filt
   if(dx.length<8)return[];const B=med(dx),P=T.map(t=>({...t,o:t.x-B*t.c})).sort((a,b)=>a.o-b.o),gr=[];for(const p of P){const g=gr[gr.length-1];if(g&&p.o-g[g.length-1].o<B*.55)g.push(p);else gr.push([p])}
   return gr.filter(g=>g.length>=14&&new Set(g.map(p=>p.c)).size===5).map(g=>{const ys=g.map(p=>p.y).sort((a,b)=>a-b),n=ys.length;return{x0:med(g.map(p=>p.o)),B,H,y0:ys[Math.floor(n*.02)],y1:ys[Math.ceil(n*.98)-1],n}}).sort((a,b)=>a.x0-b.x0)}
 // Banden i vinstkolumnen är gröna i spel 1 och 3, röda i 2 och 4, svarta i 5
-function bandfarg(c){const d=c.getContext('2d').getImageData(0,0,c.width,c.height).data;let r=0,g=0,n=0;for(let i=0;i<d.length;i+=16){n++;const R=d[i],G=d[i+1],Bl=d[i+2];if(R>90&&R>G*1.75&&R>Bl*1.6)r++;else if(G>45&&G>R*1.35&&G>Bl*1.02)g++}r/=n;g/=n;return r>.025&&r>g*1.5?'r':g>.025&&g>r*1.5?'g':r<.012&&g<.012?'s':'?'}
+function bandfarg(c){const d=c.getContext('2d').getImageData(0,0,c.width,c.height).data,v=[];for(let i=0;i<d.length;i+=64)v.push(Math.max(d[i],d[i+1],d[i+2]));v.sort((a,b)=>a-b);const z=225/Math.max(40,v[Math.floor(v.length*.9)]);let r=0,g=0,m=0,n=0;for(let i=0;i<d.length;i+=16){n++;const R=d[i]*z,G=d[i+1]*z,B=d[i+2]*z,h=Math.max(R,G,B);if(R>110&&R>G*1.75&&R>B*1.6)r++;else if(G>50&&G>R*1.3&&G>B*.98)g++;else if(h<85)m++}r/=n;g/=n;m/=n;return r>.03&&r>g*2?'r':g>.03&&g>r*2?'g':m>.2&&r<.01&&g<.01?'s':'?'}
 // Läser "2:ANS BINGO" ovanför rutnätet (guldtext på röd, grön eller svart botten)
 async function lasRubrik(im,rutor){const w=await engine();for(const v of rutor){if(v[2]<30||v[3]<12)continue;const c=utsnitt(im,...v,1300,5),k=c.getContext('2d'),d=k.getImageData(0,0,c.width,c.height),a=d.data;for(const gr of[140,115,165]){const e=k.createImageData(c.width,c.height),o=e.data;for(let i=0;i<a.length;i+=4){const m=Math.min(a[i],a[i+1]),guld=m>gr&&a[i]>a[i+2]*1.12;o[i]=o[i+1]=o[i+2]=guld?0:255;o[i+3]=255}k.putImageData(e,0,0);
     for(const p of['6','11']){await w.setParameters({tessedit_char_whitelist:'12345:ANSBIGO',tessedit_pageseg_mode:p});const t=(await w.recognize(c)).data.text.replace(/\s/g,''),q=t.match(/([1-5]):?;?A?N?S?B?I?N?G?O?/),z=t.match(/([1-5])[:.]?(?:AN|A?NS|ANS|.{0,3}BIN|.{0,4}ING)/);T_RUB.push(t.slice(0,40));if(z)return+z[1]}}}return 0}
@@ -358,7 +358,7 @@ async function lasFoto(im,steg){const W=im.width,H=im.height,cv=utsnitt(im,0,0,W
     const rs=await scanPhoto(utsnitt(im,...ram(g.x0-g.B*.75,g.x0+g.B*4.75),2000,4));if(!rs)continue;let farg='?';const bw=g.B,ph=(g.y1-g.y0)/14,rub=(a,b,c,d)=>{const p=[[a,c],[b,c],[a,d],[b,d]].map(q=>best.bak(...q)),xs=p.map(q=>q[0]*f),ys=p.map(q=>q[1]*f),x=Math.max(0,Math.min(...xs)),y=Math.max(0,Math.min(...ys));return[x,y,Math.min(W,Math.max(...xs))-x,Math.min(H,Math.max(...ys))-y]};const siffra=await lasRubrik(im,[rub(g.x0-bw*3.6,g.x0+bw*4.7,g.y0-ph*3.6,g.y0-ph*1.45),rub(g.x0-bw*3.7,g.x0-bw*.4,g.y0-ph*1.6,g.y0-ph*.35)]);const v=ram(g.x0-g.B*3.6,g.x0-g.B*.8);if(v[2]>20&&v[3]>20)farg=bandfarg(utsnitt(im,...v,500));ut.push({rs,farg,siffra,i:Math.round((g.x0-nat[0].x0)/(g.B*8.8))})}
   if(!ut.length){const rs=await scanPhoto(utsnitt(im,0,0,W,H,2200));if(rs)ut.push({rs,farg:'?',siffra:0,i:0})}return ut}
 // Vilket spel börjar fotot på? Bandens färger ska stämma; annars gäller det spel man tryckte på
-function startspel(ut,g){const F=' grgrs',sist=Math.max(...ut.map(u=>u.i)),p=s=>ut.reduce((z,u)=>z+(u.siffra?u.siffra===s+u.i?2:-.5:0)+(u.farg==='?'?0:F[s+u.i]===u.farg?1.5:-1.5),0)+(s===g?.5:0);let b=0,bp=-99;for(let s=1;s+sist<=5;s++)if(p(s)>bp){bp=p(s);b=s}return b||1}
+function startspel(ut,g){const F=' grgrs',sist=Math.max(...ut.map(u=>u.i)),p=s=>ut.reduce((z,u)=>z+(u.siffra&&u.siffra===s+u.i?.4:0)+(u.farg==='?'?0:F[s+u.i]===u.farg?1.5:-1.5),0)+(s===g?1.3:0);let b=0,bp=-99;for(let s=1;s+sist<=5;s++)if(p(s)>bp){bp=p(s);b=s}return b||1}
 let scanning=false;
 async function scan(files,id,g){if(scanning||!files.length)return;scanning=true;const m=t=>$('msg').textContent=t,klara=[];let bad=0;
   try{for(const[i,f]of files.entries()){const nr=files.length>1?`Foto ${i+1} av ${files.length}: `:'';m(nr+'letar efter bingospel …');let ut=[];try{ut=await lasFoto(await oppna(f),(a,b)=>m(`${nr}läser spel ${a} av ${b} …`))}catch(e){console.warn(e);if(!tw)throw e}
