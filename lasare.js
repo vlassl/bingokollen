@@ -47,7 +47,10 @@ let R,Rv;function rost(){const v=vid(),SR=window.webkitSpeechRecognition;if(!v||
   R.onresult=e=>{for(let i=e.resultIndex;i<e.results.length;i++)if(e.results[i].isFinal){const s=e.results[i][0].transcript;T.hord=s;const l=tal(s);if(!l.length)continue;const g=T.live?.cur;if(T.listT||!g){log('ljud (används ej): '+s);continue}for(const n of l)lagg(g,n,'ljud')}};
   R.onend=()=>{R=null};R.onerror=()=>{};R.start(t)}catch(e){R=null}}
 // taktgivare i worker så att den inte bromsas i bakgrunden
-let upptagen=false,n=0;async function takt(){if(stopp)return;n++;if(!R&&n%3===0)rost();if(ko.length&&n%5===0)tom();if(n%15===1)op('puls');
+// TV4 Play pausar efter några timmar och frågar "Vill du fortsätta titta?". Svara ja, och bara på den frågan
+let fortsT=0;function fortsatt(){if(Date.now()-fortsT<4000)return;for(const b of[...document.querySelectorAll('button,[role=button]')].filter(e=>/^ja,?\s*forts[aä]tt/i.test((e.textContent||'').trim())&&e.getClientRects().length)){
+  let p=b;for(let i=0;i<8&&p&&p!==document.body&&p.textContent.length<200;i++,p=p.parentElement)if(/vill du forts[aä]tta titta/i.test(p.textContent||'')){fortsT=Date.now();log('TV4 frågade "Vill du fortsätta titta?", svarade ja');b.click();return}}}
+let upptagen=false,n=0;async function takt(){if(stopp)return;n++;if(n%3===0)fortsatt();if(!R&&n%3===0)rost();if(ko.length&&n%5===0)tom();if(n%15===1)op('puls');
   box.textContent=T.fel?'Bingoläsaren: '+T.fel:!W?'Bingoläsaren startar …':Date.now()-T.listT<20000?`Bingoläsaren: spel ${T.spel}, ${T.lista.length} nummer, senast ${T.lista[T.lista.length-1]}`:'Bingoläsaren är igång. Väntar på bingo.';
   if(upptagen||!W)return;upptagen=true;try{await bild()}catch(e){log('fel '+e.message)}upptagen=false}
 let wk,url;try{url=URL.createObjectURL(new Blob(['setInterval(()=>postMessage(0),700)']));wk=new Worker(url);wk.onmessage=takt;wk.onerror=()=>{wk=null;T.iv??=setInterval(takt,700)}}catch{T.iv=setInterval(takt,700)}
